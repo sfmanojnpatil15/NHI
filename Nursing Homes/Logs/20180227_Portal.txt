@@ -1,0 +1,39 @@
+27/02/2018 11:05:39 AM: 
+27/02/2018 11:07:57 AM:  New Log
+27/02/2018 11:07:57 AM: Error in CreateCommunication 
+27/02/2018 11:08:11 AM:  New Log
+27/02/2018 11:08:11 AM: Error in CreateCommunication 
+27/02/2018 11:10:20 AM:  New Log
+27/02/2018 11:10:20 AM: Error in Sp_CreateGroupCompany: A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: SQL Network Interfaces, error: 26 - Error Locating Server/Instance Specified)
+27/02/2018 4:18:47 PM: 
+27/02/2018 4:20:12 PM:  New Log
+27/02/2018 4:20:12 PM: Error in CreateCommunication 
+27/02/2018 4:20:15 PM:  New Log
+27/02/2018 4:20:15 PM: Error in GetOptions for addr_state
+27/02/2018 4:20:16 PM:  New Log
+27/02/2018 4:20:16 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+27/02/2018 4:20:17 PM:  New Log
+27/02/2018 4:20:17 PM: Error in GetOptions for addr_state
+27/02/2018 4:20:17 PM:  New Log
+27/02/2018 4:20:17 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+27/02/2018 4:20:17 PM:  New Log
+27/02/2018 4:20:17 PM: Error in GetOptions for addr_state
+27/02/2018 4:20:17 PM:  New Log
+27/02/2018 4:20:17 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+27/02/2018 4:20:21 PM:  New Log
+27/02/2018 4:20:21 PM: Error in GetOptions for addr_state
+27/02/2018 4:20:21 PM:  New Log
+27/02/2018 4:20:21 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+27/02/2018 4:28:05 PM: 

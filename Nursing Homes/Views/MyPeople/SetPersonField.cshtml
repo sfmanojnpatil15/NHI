@@ -1,0 +1,291 @@
+﻿@model IEnumerable<Nursing_Homes.Models.People>
+
+@{
+    ViewBag.Title = "SetPersonField";
+}
+
+<h2>SetPersonField</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table>
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.iEmailID)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.iPhoneID)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PersonID)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CompanyID)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PersonName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PersonFirstName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PersonLasttName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Title)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Role)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Regulation)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Recruitment)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Clinical)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Financial)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Accounts)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.hr)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Gardavetting)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Representation)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.NHIevents)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Training)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Marketing)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.NHImeetings)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Funding)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Business)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Procurement)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Phone)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Email)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.UserName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.IsEnabled)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.UserStatus)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Status)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Password)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ConfirmPassword)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model._hdnEmailAddressId)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PersonRowsCount)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model._Menu_GroupDetails)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model._Menu_MyNursingHome)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model._Menu_MyPeopleAdmin)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model._Menu_MyVetting)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model._Menu_MyPayments)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model._Menu_Events)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model._Menu_Recruitment)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model._Menu_MyQueries)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model._Menu_MyTraining)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model._Menu_CanDownloadVettingDisclosure)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.iEmailID)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.iPhoneID)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.PersonID)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CompanyID)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.PersonName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.PersonFirstName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.PersonLasttName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Title)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Role)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Regulation)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Recruitment)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Clinical)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Financial)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Accounts)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.hr)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Gardavetting)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Representation)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.NHIevents)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Training)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Marketing)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.NHImeetings)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Funding)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Business)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Procurement)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Phone)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Email)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.UserName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IsEnabled)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.UserStatus)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Status)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Password)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ConfirmPassword)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item._hdnEmailAddressId)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.PersonRowsCount)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item._Menu_GroupDetails)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item._Menu_MyNursingHome)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item._Menu_MyPeopleAdmin)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item._Menu_MyVetting)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item._Menu_MyPayments)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item._Menu_Events)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item._Menu_Recruitment)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item._Menu_MyQueries)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item._Menu_MyTraining)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item._Menu_CanDownloadVettingDisclosure)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+            @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
+            @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+        </td>
+    </tr>
+}
+
+</table>

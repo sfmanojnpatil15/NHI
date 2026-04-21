@@ -1,0 +1,153 @@
+﻿@*VS*@
+@model IEnumerable<Nursing_Homes.Models.People>
+@using GridMvc.Html
+@{
+    ViewBag.Title = "SetPersonFields";
+}
+
+<head>
+    <script src="~/Scripts/jquery-1.11.1.js"></script>
+    <script src="~/Scripts/jquery-ui.min.js"></script>
+    <link href="~/Scripts/jquery-ui.min.css" rel="stylesheet" />
+    <script src="~/bootstrap/js/bootstrap.min.js"></script>
+    <link href="~/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/Site.css" rel="stylesheet" />
+    <link href='https://fonts.googleapis.com/css?family=Source Sans Pro' rel='stylesheet'>
+    @*<link href="@Url.Content("~/Content/Gridmvc.css")" rel="stylesheet" type="text/css" />
+        <script src="~/Scripts/gridmvc.js"></script>*@
+</head>
+<style type="text/css">
+    .rotate {
+        /*font-size: 10px;
+        padding: 0.2em;
+        float: left;
+        -webkit-transform: rotate(-60deg);
+        -moz-transform: rotate(-60deg);
+        -epub-transform: rotate(-60deg);
+        margin-bottom: 1.5em;
+        margin-left: 0.1em;*/
+    }
+
+    .panel-body {
+        font-size: 10.5px !important;
+        text-align: left;
+    }
+
+    .HeaderFormat {
+        font-size: 11px !important;
+    }
+
+    .HeaderFormatCenterDB {
+        font-size: 11px !important;
+        text-align: center;
+    }
+</style>
+<script type="text/javascript">
+    $(document).ready(function () {
+        try {
+
+            //set table in center
+            // $("[class='container']").first().css("width", "1300px");
+            //$("[class='table table-striped grid-table']").css("width", "1150px");
+
+            //Set header
+            $("[class='grid-row '] td").next().next().attr("style", "text-align:center;");
+            //Add size for Address
+            $("[class='customEmailSize']").attr("style", "width:120px");
+            $("[class='customCheckSize']").attr("style", "width:70px");
+            $("[class='grid-row '] td").first().attr("style", "width:250px");
+            $("[class='grid-header-title']").first().attr("style", "width:100px");
+
+        } catch (e) {
+
+        }
+    });
+</script>
+<body>
+    <div class="container">
+
+        <div class="row">
+
+        </div>
+
+        <div class="clearfix"></div>
+
+        <fieldset>
+            @using (Html.BeginForm())
+            {
+                <legend class="Text2" style="margin-left:5px;padding-bottom: 12px; padding-left: 0px;font-size: x-large;">Edit Communication Options</legend>
+
+                <div style="margin-top: 5px"></div>
+                <div>
+                    <div>
+                        <div class="panel" style="border-color: #3d043d;border-radius: 24px;border-width: unset;">
+                            <div class="panel-body">
+
+                                @if (@TempData["MemershipStatus"].ToString() != "Member")
+                                {
+                                    @Html.Grid(Model).Columns(columns =>
+                               {
+                               columns.Add(c => c.PersonName).Titled("Person Name").SetWidth(5).Filterable(true);
+
+                               columns.Add().Encoded(false).Sanitized(false).SetWidth(15).Titled("<p class='HeaderFormat'>Email Address</p>").RenderValueAs(c => Html.TextBox("Email" + c.PersonID, c.Email, new { @class = "customEmailSize" }));
+                               columns.Add().Encoded(false).Sanitized(false).SetWidth(0).RenderValueAs(c => Html.Hidden("_HdnEmailId" + c.PersonID, c._hdnEmailAddressId, new { @class = "hidden" }));
+
+                               columns.Add().Encoded(false).Sanitized(false).SetWidth(5).Titled("<p class='HeaderFormatCenterDB'> Regulatory and Clinical</p>").RenderValueAs(c => Html.CheckBox("HIQA" + c.PersonID, c.Recruitment, new { @class = "customCheckSize" ,@disabled="disabled"}));
+                               columns.Add().Encoded(false).Sanitized(false).SetWidth(5).Titled("<p class='HeaderFormatCenterDB'>Accounts</p>").RenderValueAs(c => Html.CheckBox("Accounts" + c.PersonID, c.Accounts, new { @class = "customCheckSize" }));
+                               columns.Add().Encoded(false).Sanitized(false).SetWidth(5).Titled("<p class='HeaderFormatCenterDB'>Garda Vetting</p>").RenderValueAs(c => Html.CheckBox("Gardavetting" + c.PersonID, c.Gardavetting, new { @class = "customCheckSize" }));
+                               columns.Add().Encoded(false).Sanitized(false).SetWidth(5).Titled("<p class='HeaderFormatCenterDB'>NHI Governance (AGM, Regional Meetings)</p>").RenderValueAs(c => Html.CheckBox("NHImeetings" + c.PersonID, c.NHImeetings, new { @class = "customCheckSize", @disabled = "disabled" }));
+                               columns.Add().Encoded(false).Sanitized(false).SetWidth(5).Titled("<p class='HeaderFormatCenterDB'>Registered Provider/Commercial Updates<p>").RenderValueAs(c => Html.CheckBox("Financial" + c.PersonID, c.Financial, new { @class = "customCheckSize", @disabled = "disabled" }));
+
+                               columns.Add().Encoded(false).Sanitized(false).SetWidth(5).Titled("<p class='HeaderFormatCenterDB'>Workforce/HR</p>").RenderValueAs(c => Html.CheckBox("hr" + c.PersonID, c.hr, new { @class = "customCheckSize", @disabled = "disabled" }));
+
+                               columns.Add().Encoded(false).Sanitized(false).SetWidth(5).Titled("<p class='HeaderFormatCenterDB'>Members General Updates</p>").RenderValueAs(c => Html.CheckBox("Marketing" + c.PersonID, c.Marketing, new { @class = "customCheckSize", @disabled = "disabled" }));
+
+                               columns.Add().Encoded(false).Sanitized(false).SetWidth(5).Titled("<p class='HeaderFormatCenterDB'>Events</p>").RenderValueAs(c => Html.CheckBox("NHIevents" + c.PersonID, c.NHIevents, new { @class = "customCheckSize" }));
+                               columns.Add().Encoded(false).Sanitized(false).SetWidth(5).Titled("<p class='HeaderFormatCenterDB'>Training</p>").RenderValueAs(c => Html.CheckBox("NHITraining" + c.PersonID, c.NHITraining, new { @class = "customCheckSize" }));
+                               columns.Add().Encoded(false).Sanitized(false).SetWidth(5).Titled("<p class='HeaderFormatCenterDB'>Activity Coordinator</p>").RenderValueAs(c => Html.CheckBox("NHIActCordinator" + c.PersonID, c.NHIActCordinator, new { @class = "customCheckSize" }));
+
+
+                                   @*columns.Add().Encoded(false).Sanitized(false).SetWidth(5).Titled("<p class='HeaderFormatCenterDB'>Events</p>").RenderValueAs(c => Html.CheckBox("NHIevents" + c.PersonID, c.NHIevents, new { @class = "customCheckSize", @disabled = "disabled" }));
+                                   columns.Add().Encoded(false).Sanitized(false).SetWidth(5).Titled("<p class='HeaderFormatCenterDB'>Training</p>").RenderValueAs(c => Html.CheckBox("Training" + c.PersonID, c.NHITraining, new { @class = "customCheckSize", @disabled = "disabled" }));*@
+
+                               }).WithPaging(10).Sortable(true)
+                                }
+                                else
+                                {
+                                    @Html.Grid(Model).Columns(columns =>
+                              {
+                                  columns.Add(c => c.PersonName).Titled("Person Name").SetWidth(5).Filterable(true);
+
+                                  columns.Add().Encoded(false).Sanitized(false).SetWidth(15).Titled("<p class='HeaderFormat'>Email Address</p>").RenderValueAs(c => Html.TextBox("Email" + c.PersonID, c.Email, new { @class = "customEmailSize" }));
+                                  columns.Add().Encoded(false).Sanitized(false).SetWidth(0).RenderValueAs(c => Html.Hidden("_HdnEmailId" + c.PersonID, c._hdnEmailAddressId, new { @class = "hidden" }));
+
+                                  columns.Add().Encoded(false).Sanitized(false).SetWidth(5).Titled("<p class='HeaderFormatCenterDB'> Regulatory and Clinical</p>").RenderValueAs(c => Html.CheckBox("HIQA" + c.PersonID, c.Recruitment, new { @class = "customCheckSize" }));
+                                  columns.Add().Encoded(false).Sanitized(false).SetWidth(5).Titled("<p class='HeaderFormatCenterDB'>Accounts</p>").RenderValueAs(c => Html.CheckBox("Accounts" + c.PersonID, c.Accounts, new { @class = "customCheckSize" }));
+                                  columns.Add().Encoded(false).Sanitized(false).SetWidth(5).Titled("<p class='HeaderFormatCenterDB'>Garda Vetting</p>").RenderValueAs(c => Html.CheckBox("Gardavetting" + c.PersonID, c.Gardavetting, new { @class = "customCheckSize" }));
+                                  columns.Add().Encoded(false).Sanitized(false).SetWidth(5).Titled("<p class='HeaderFormatCenterDB'>NHI Governance (AGM, Regional Meetings)</p>").RenderValueAs(c => Html.CheckBox("NHImeetings" + c.PersonID, c.NHImeetings, new { @class = "customCheckSize" }));
+                                  columns.Add().Encoded(false).Sanitized(false).SetWidth(5).Titled("<p class='HeaderFormatCenterDB'>Registered Provider/Commercial Updates<p>").RenderValueAs(c => Html.CheckBox("Financial" + c.PersonID, c.Financial, new { @class = "customCheckSize" }));
+
+                                  columns.Add().Encoded(false).Sanitized(false).SetWidth(5).Titled("<p class='HeaderFormatCenterDB'>Workforce/HR</p>").RenderValueAs(c => Html.CheckBox("hr" + c.PersonID, c.hr, new { @class = "customCheckSize" }));
+
+                                  columns.Add().Encoded(false).Sanitized(false).SetWidth(5).Titled("<p class='HeaderFormatCenterDB'>Members General Updates</p>").RenderValueAs(c => Html.CheckBox("Marketing" + c.PersonID, c.Marketing, new { @class = "customCheckSize" }));
+
+                                columns.Add().Encoded(false).Sanitized(false).SetWidth(5).Titled("<p class='HeaderFormatCenterDB'>Events</p>").RenderValueAs(c => Html.CheckBox("NHIevents" + c.PersonID, c.NHIevents, new { @class = "customCheckSize" }));
+                                  columns.Add().Encoded(false).Sanitized(false).SetWidth(5).Titled("<p class='HeaderFormatCenterDB'>Training</p>").RenderValueAs(c => Html.CheckBox("NHITraining" + c.PersonID, c.NHITraining, new { @class = "customCheckSize" }));
+                                  columns.Add().Encoded(false).Sanitized(false).SetWidth(5).Titled("<p class='HeaderFormatCenterDB'>Activity Coordinator</p>").RenderValueAs(c => Html.CheckBox("NHIActCordinator" + c.PersonID, c.NHIActCordinator, new { @class = "customCheckSize" }));
+
+                              }).WithPaging(10).Sortable(true)
+                                }
+                            </div>
+                        </div>
+
+                    </div>
+                    <div>
+                        <input type="submit" class="btn btn-success" name="actionType" value="Update" />
+                        @Html.ActionLink("Back to List", "Details", new { companyid = @Session["companyid"], personid = @Session["personid"] }, new { @class = "btn btn-success" })
+                    </div>
+                </div>
+
+            }
+        </fieldset>
+    </div>
+</body>

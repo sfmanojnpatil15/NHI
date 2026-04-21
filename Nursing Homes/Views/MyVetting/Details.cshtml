@@ -1,0 +1,493 @@
+﻿@*VS*@
+@model List<Nursing_Homes.Models.Vetting>
+@using GridMvc.Html
+@{
+    ViewBag.Title = "Details";
+}
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    @*
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>*@
+    <script src="~/Scripts/jquery.min.js"></script>
+    <script src="~/Scripts/jquery-1.11.1.js"></script>
+    <script src="~/Scripts/jquery-ui.min.js"></script>
+    <link href="~/Scripts/jquery-ui.min.css" rel="stylesheet" />
+    <script src="~/bootstrap/js/bootstrap.min.js"></script>
+    <link href="~/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/Site.css" rel="stylesheet" />
+    <script src="~/Scripts/ClientFunctions.js"></script>
+    <script src="~/Scripts/jquery.session.js"></script>
+
+    <link href='https://fonts.googleapis.com/css?family=Source Sans Pro' rel='stylesheet'>
+
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $('#createdDate').datepicker(
+            {
+                datepicker: "dd/mm/yy",
+                dateFormat: 'dd/mm/yy',
+                yearRange: "-100:+0y",
+                changeMonth: true,
+                changeYear: true,
+                defaultDate: '0y'
+            }
+        );
+            $('#SubmittedToNHI').datepicker(
+           {
+               datepicker: "dd/mm/yy",
+               dateFormat: 'dd/mm/yy',
+               yearRange: "-100:+0y",
+               changeMonth: true,
+               changeYear: true,
+               defaultDate: '0y'
+           }
+            );
+            @* Added by Mike DB 13/05/21 *@
+            $('#dateClosed').datepicker(
+                {
+                    datepicker: "dd/mm/yy",
+                    dateFormat: 'dd/mm/yy',
+                    yearRange: "-100:+0y",
+                    changeMonth: true,
+                    changeYear: true,
+                    defaultDate: '0y'
+                }
+            );
+           
+            MakePaymentCheckBox();
+        });
+
+        //$('#addlink').css('pointer-events', 'none');
+        var status = $('#status').val();
+        if (status == 'DownloadExpired') {
+            $('#addlink').click(function (e) {
+                e.preventDefault();
+            });
+        }
+        //VS
+        //  function Search() {
+        //if (localStorage.search != "") {
+        //    $("#myInput").val(localStorage.search);
+        //    $("#myTable tr").filter(function () {
+        //        $(this).toggle($(this).text().toLowerCase().indexOf(localStorage.search) > -1)
+
+        //    });
+        //}
+
+        //    $("#myInput").on("keyup", '<%=Session["PersonName"].ToString() %>', function () {
+        //        var value = $(this).val().toLowerCase();
+        //        localStorage.search = value;
+        //        $("#myTable tr").filter(function () {
+        //            $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+
+        //        });
+        //    });
+        //}
+
+        
+
+
+        //Get Vetting Selected vetting Ids
+        function MakeBulkPayment() {
+            try {
+
+                //Get URL values.
+                var compId = $.urlParam('companyid');
+                var PersId = $.urlParam('personid');
+
+                //hidden field read
+                var data = "";
+                $("input[type=checkbox][name='chkBulkPayment']:visible").each(function () {
+                    if ($(this).prop("checked")) {
+                        data += $(this).val() + ",";
+                    }
+                    //else {
+                    //    alert("Please select payment item to proceed further.");
+                    //    return false;
+                    //}
+                });
+
+
+                //Call to page
+                if (data != "") {
+                    var url = "../MyVetting/Details";
+                    $.ajax({
+                        type: "POST",
+                        url: url,
+                        data: { 'sVetting_Ids': data.slice(0, -1), },
+                        dataType: "text"
+                        //success: successFunc,
+                    });
+
+                    window.location = '../MyVetting/MakeApplicantPayment?vettingid=0&companyid=' + compId + '&personid=' + PersId
+                }
+                else {
+                    alert("Please select payment item to proceed further.");
+                    return false;
+                }
+
+            } catch (e) {
+
+            }
+
+            //function successFunc(data,status) {
+            //    if (status == "success") {
+            //        var compId = $.urlParam('companyid');
+            //        var PersId = $.urlParam('personid');
+            //        window.location = '../MyVetting/MakeApplicantPayment?vettingid=0&companyid=' + compId + '&personid=' + PersId
+            //    }
+            //}
+
+            //window.location = '../MyVetting/MakeApplicantPayment?vettingid=0&sVettingData=' + data.slice(0, -1);
+
+        }
+
+        //Get Vetting Selected vetting Ids
+        function Search() {
+            try {
+
+                //Get URL values.
+                var compId = $.urlParam('companyid');
+                var PersId = $.urlParam('personid');
+              
+                //var formdata = $("#searchFilters").serialize() ;
+                // Make your AJAX call
+
+
+                //Filters
+               
+                var strWhereClause='';
+                if (document.getElementById("createdDate").value != null && document.getElementById("createdDate").value != '') {
+                    strWhereClause += " and convert(varchar,gard_createddate,103)='" + document.getElementById("createdDate").value + "'";
+                }
+                if (document.getElementById("NursingHomeName").value != null && document.getElementById("NursingHomeName").value != '') {
+                    strWhereClause += " and Comp_Name like'%" + document.getElementById("NursingHomeName").value+"%'";
+                }
+                if (document.getElementById("ApplicantName").value != null && document.getElementById("ApplicantName").value != '') {
+                    strWhereClause += " and gard_name like '%" + document.getElementById("ApplicantName").value + "%'";
+                }
+                if (document.getElementById("NHIRefNo").value != null && document.getElementById("NHIRefNo").value != '') {
+                    strWhereClause += " and gard_NHIRefNo like '%" + document.getElementById("NHIRefNo").value + "%'";
+                }
+                if (document.getElementById("RefNo").value != null && document.getElementById("RefNo").value != '') {
+                    strWhereClause += " and gard_refNo like '%" + document.getElementById("RefNo").value+"%'";
+                }
+                if (document.getElementById("Status").value != null && document.getElementById("Status").value != '') {
+                    strWhereClause += " and gard_status='" + document.getElementById("Status").value+"'";
+                }
+                if (document.getElementById("SubmittedToNHI").value != null && document.getElementById("SubmittedToNHI").value != '') {
+                    strWhereClause += " and convert(varchar,gard_dateopened,103) ='" + document.getElementById("SubmittedToNHI").value + "'";
+                }
+                @* Added by Mike DB 13/05/21 *@
+                if (document.getElementById("dateClosed").value != null && document.getElementById("dateClosed").value != '') {
+                    strWhereClause += " and convert(varchar,gard_dateclosed,103) ='" + document.getElementById("dateClosed").value + "'";
+                }
+               
+               
+                var url = "../MyVetting/Search";
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data: { 'strWhereClause': strWhereClause },
+                    dataType: "text"
+                    //success: successFunc,
+                });
+                window.location = '../MyVetting/Details?vettingid=0&companyid=' + compId + '&personid=' + PersId
+               
+            } catch (e) {
+
+            }
+
+            //function successFunc(data,status) {
+            //    if (status == "success") {
+            //        var compId = $.urlParam('companyid');
+            //        var PersId = $.urlParam('personid');
+            //        window.location = '../MyVetting/MakeApplicantPayment?vettingid=0&companyid=' + compId + '&personid=' + PersId
+            //    }
+            //}
+
+            //window.location = '../MyVetting/MakeApplicantPayment?vettingid=0&sVettingData=' + data.slice(0, -1);
+
+        }
+
+        function Clear() {
+            try {
+
+                //Get URL values.
+                var compId = $.urlParam('companyid');
+                var PersId = $.urlParam('personid');
+
+
+                //var formdata = $("#searchFilters").serialize() ;
+                // Make your AJAX call
+
+
+                //Call to page
+                var strWhereClause = '';
+
+                var url = "../MyVetting/Search";
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data: { 'strWhereClause': strWhereClause },
+                    dataType: "text"
+                    //success: successFunc,
+                });
+                window.location = '../MyVetting/Details?vettingid=0&companyid=' + compId + '&personid=' + PersId
+
+            } catch (e) {
+
+            }
+
+            //function successFunc(data,status) {
+            //    if (status == "success") {
+            //        var compId = $.urlParam('companyid');
+            //        var PersId = $.urlParam('personid');
+            //        window.location = '../MyVetting/MakeApplicantPayment?vettingid=0&companyid=' + compId + '&personid=' + PersId
+            //    }
+            //}
+
+            //window.location = '../MyVetting/MakeApplicantPayment?vettingid=0&sVettingData=' + data.slice(0, -1);
+
+        }
+    </script>
+
+    <style>
+        table.grid-table tr.grid-row-selected td {
+            background: #ddd !important;
+            color: #292727;
+        }
+
+        table.grid-table tr.grid-row-selected a {
+            color: #171515;
+        }
+
+        .panel-body {
+            font-size: 12px !important;
+            text-align: left;
+        }
+
+        .HeaderFormat {
+            font-size: 12px !important;
+        }
+
+        .HeaderFormatCenterDB {
+            font-size: 11px !important;
+            text-align: center;
+        }
+    </style>
+
+</head>
+
+<body @*class="overlay" *@>
+
+    <div class="container">
+        <div class="clearfix"></div>
+        <div style="margin-top: 5px"></div>
+
+        @if (@Session["AllowPayments"] == "y")
+        {
+            if (@Session["Status"] != null)
+            {
+                @*
+                <div class='alert alert-warning'><strong>Warning! </strong>@Session["Status"] <a href="../MyPayments/Create?companyid=@Session["companyid"]&personid=@Session["personid"]" class="btn btn-success">Join Now</a></div>
+                <div class="clearfix" style="margin-top: 5px"></div>*@
+            }
+        }
+
+        <div class="row" @*style="width: 1280px; margin: auto; right: 0; left: 0; font-size: 12px" *@>
+            <div class=" col-md-12">
+                <div style="margin-top: 5px"></div>
+                <a href="../MyVetting/Create?companyid=@Session["Companyid"]" class="btn btn-success">New Vetting Application</a>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        @if (TempData["DownLoadMessage"] != null)
+        {
+            <div>
+                <div class='alert alert-warning'><strong>Warning: </strong>@TempData["DownLoadMessage"] </div>
+            </div>
+        }
+        @*if (c => c.Status)
+            {
+            <div class='alert alert-warning'><strong>Warning! </strong>@Session["Status"] <a href="../MyPayments/Create?companyid=@Session[" companyid"]&personid=@Session["personid"]" class="btn btn-success">Join Now</a></div>
+            <div class="clearfix" style="margin-top: 5px"></div>
+            }*@
+
+        <div class="clearfix" style="margin-top: 5px"></div>
+        @*<legend class="legend">Application List</legend>*@
+        <legend class="Text2" style=" margin-left: 0px;padding-bottom: 12px; padding-left:0px;font-size: x-large;">Application List</legend>
+            <div class="panel" style="border-color: #3d043d;border-radius: 24px;border-width: unset;">
+                <div class="panel-body">
+                 <div class="row">
+                     <div class="form-group">
+                         <div class="col-md-3">
+                             Created Date
+                             <input id="createdDate" class="form-control" value="@TempData["gard_createddate"]" placeholder="Created Date" />
+                         </div>
+                         <div class="col-md-3">
+                             Nursing Home Name
+                             <input type="text" id="NursingHomeName" class="form-control" value="@TempData["Comp_Name"]" placeholder="Nursing Home Name" />
+                         </div>
+                         <div class="col-md-3">
+                             Applicant Name
+                             <input type="text" id="ApplicantName" class="form-control" value="@TempData["gard_name"]" placeholder="Applicant Name" />
+                         </div>
+                         <div class="col-md-3">
+                             NHI Ref. No.
+                             <input type="text" id="NHIRefNo" class="form-control" value="@TempData["gard_NHIRefNo"]" placeholder="NHI Ref. No." />
+                         </div>
+                         @*<div class="col-md-3">
+            Action
+            <select class="form-control"  id="Action" >
+                <option value="">Select Action</option>
+                @foreach (var Actionitem in new Nursing_Homes.Controllers.MyVettingController().GetActionList())
+                {
+                    if (TempData["Action"] != null)
+                    {
+                        if (@TempData["Action"].ToString() == @Actionitem.Key || @TempData["Action"].ToString() == @Actionitem.Value)
+                        {
+                            <option selected value="@Actionitem.Key">@Actionitem.Value</option>
+                        }
+                        else
+                        {
+                            <option value="@Actionitem.Key">@Actionitem.Value</option>
+                        }
+                    }
+                    else
+                    {
+                        <option value="@Actionitem.Key">@Actionitem.Value</option>
+                    }
+                }
+
+            </select>
+        </div>*@
+                     </div>
+       
+    </div>
+                <div class="row">
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            NVB Ref. No.
+                            <input type="text" id="RefNo" class="form-control" value="@TempData["gard_refNo"]" placeholder=" NVB Ref. No." />
+                        </div>
+                        <div class="col-md-3">
+                            Status
+                            <select class="form-control" id="Status">
+                                <option value="">Select Status</option>
+                                @foreach (var Statusitem in new Nursing_Homes.Controllers.RegisterMemberController().GetOptions("gard_status"))
+                                {
+                                    if (TempData["gard_status"] != null)
+                                    {
+                                        if (@TempData["gard_status"].ToString() == @Statusitem.Key || @TempData["gard_status"].ToString() == @Statusitem.Value)
+                                        {
+                                            <option selected value="@Statusitem.Key">@Statusitem.Value</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@Statusitem.Key">@Statusitem.Value</option>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <option value="@Statusitem.Key">@Statusitem.Value</option>
+                                    }
+                                }
+
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            Submitted To NHI
+                            <input id="SubmittedToNHI" class="form-control" value="@TempData["gard_dateopened"]" placeholder="Submitted To NHI Date" />
+                        </div>
+                        @* Added by Mike DB 13/05/21*@
+
+                        <div class="col-md-3">
+                            Disclosure Uploaded Date
+                            <input id="dateClosed" class="form-control" value="@TempData["gard_dateclosed"]" placeholder="Disclosure Uploaded Date" />
+                        </div>
+
+                        <div class="col-md-10 "></div>
+                        <div class="col-md-1 ">
+                            <br />
+                            <input type="submit" class="btn btn-success pull-right" onclick="Clear()" value="Clear" />
+                        </div>
+                        <div class="col-md-1 ">
+                            <br />
+                            <input type="submit" class="btn btn-success pull-right" onclick="Search()" value="Search" />
+                        </div>
+                    </div>
+
+                      
+                    </div>
+            </div>
+        </div>
+   
+
+        <div class="panel" style="border-color: #3d043d;border-radius: 24px;border-width: unset;">
+            <div class="panel-body" id="VeetingGrid">
+                <p id="btnbulkPayment" style="text-align:right">
+                    <a id="BulkPaymentId" class="btn btn-success" href="#" onclick="MakeBulkPayment()">Bulk Payment</a>
+                    @*../MyVetting/MakeApplicantPayment?vettingid=&companyid=@Session["Companyid"]&personid=@Session["Personid"]*@
+                    </p>
+                    @*<h4 style="font-size: 16px;">
+                        Search :
+                            <input type="text" id="myInput" placeholder="Search.." />
+
+                    </h4>*@
+                    @helper CustomRenderingOfColumn(Nursing_Homes.Models.Vetting users)
+                    {
+                        if (users.Status == "Created" || users.Status == "Returned - Error")
+                        {
+                                @Html.ActionLink("Edit/View", "Edit", new { vettingid = users.GardaVettingID }, new { @class = "actionlink" });
+                        }
+                        else
+                        {
+
+                        @*<span class="label label-important">Banned</span>*@
+                    }
+                        }
+                    @*@Html.EJS().Grid("Grid").DataSource((IEnumerable<object>
+                    )ViewBag.datasource).AllowSorting(true).AllowFiltering(true).AllowPaging(true).Columns(col =>
+                    {*@
+
+
+                    @Html.Grid(Model).Columns(columns =>
+               {
+
+                   columns.Add(c => c.dtCreatedDate).Titled("Date Created").Sortable(true).Format("{0:dd/MM/yyyy}");
+                   columns.Add(c => c.AffiliateOrganisation).Titled("Nursing Home Name").Sortable(true);
+                   columns.Add(c => c.PersonName).Titled("Applicant Name").RenderValueAs(c => c.PersonName).Sortable(true).Filterable(true);
+                   columns.Add(c => c.NHIRef).Titled("NHI Ref. No.").Sortable(true).Filterable(true);
+                   columns.Add(c => c.RefNo).Titled("NVB Ref. No.").Sortable(true).Filterable(true);
+                   columns.Add(c => c.AmountPaid).Titled("Amount").Sortable(true);
+                   //columns.Add(c => c.MemberStatus).Titled("Member Status").Filterable(true);
+                   columns.Add(c => c.Status).Titled("Status").Sortable(true).Filterable(true)/*.HtmlAttributes(new { @class = "status" })*/;
+                   columns.Add(c => c.OpnedDate).Titled("Submitted to NHI");
+                   columns.Add(c => c.MakePayment).Titled("Action&nbsp;&nbsp;&nbsp;<input name='chkBulkPaymentAction' id='chkBulkPaymentActionId' onchange=SelectAll(this) type='checkbox'  /> ").Filterable(true).Sanitized(false)
+                   .Encoded(false).RenderValueAs(c => Html.ActionLink(c.MakePayment, "MakeApplicantPayment", "MyVetting",
+                   new { vettingid = c.GardaVettingID, companyid = @Session["companyid"], personid = @Session["personid"], }, new {@class= "actionlink" }).ToHtmlString() + "&nbsp;&nbsp;&nbsp;<input name='chkBulkPayment' type='checkbox' id='chkBulkPayment_" + c.GardaVettingID + "' value='" + c.GardaVettingID + "' />");
+                   columns.Add(c => c.GardaVettingID).Titled("Edit")
+
+                   //.RenderValueAs(c => Html.ActionLink("Edit/View", "Edit", new { vettingid = c.GardaVettingID })).Titled("Edit/View");
+                   .RenderValueAs(c => CustomRenderingOfColumn(c)).Encoded(false).Sanitized(false);
+
+                   //}).WithPaging(10).Sortable(true)
+
+                   //columns.Add()
+                   //                                 .Encoded(false)
+                   //                                 .Sanitized(false)
+                   //                                 .SetWidth(20)
+                   //             .RenderValueAs(c => Html.ActionLink("Edit/View", "Edit", new { vettingid = c.GardaVettingID })).Titled("Edit/View");
+
+
+               }).WithPaging(10).Sortable(true).Filterable(true).WithMultipleFilters()
+
+                </div>
+            </div>
+</div>
+</body>

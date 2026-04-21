@@ -1,0 +1,114 @@
+﻿@*VS*@
+@model IEnumerable<Nursing_Homes.Models.People>
+
+
+
+<div class="container">
+
+
+
+
+    <div class="clearfix"></div>
+
+    <fieldset>
+
+        <legend class="Text2">Inactive People List</legend>
+        <div style="margin-top: 5px"></div>
+
+        <div class="test">
+            <div>
+                <div class="panel" style="border-color: #3d043d;border-radius: 24px;border-width: unset;">
+                    <div class="panel-body">
+                        <div class="table-responsive">
+                            <table id="tablepagingss" class="table table-striped grid-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col" style="width:15%">
+                                            Person Name
+                                        </th>
+
+                                        <th scope="col" style="width:15%">
+                                            Title
+                                        </th>
+                                        <th scope="col" style="width:15%">
+                                            Role
+                                        </th>
+                                        <th scope="col" style="width:15%">
+                                            Email Address
+                                        </th>
+                                        <th scope="col" style="width:15%">
+                                            Mobile No
+                                        </th>
+
+                                        <th scope="col" style="width:15%">
+                                            Portal Access
+                                        </th>
+
+                                        <th scope="col" style="width:10%">
+                                            Edit
+                                        </th>
+                                        @*<th scope="col">
+            Status
+        </th>*@
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                              if ((item.Status == "Inactive" || item.Status == null) && item.pers_db_hidefromportal != "Y")
+                                      //  if ((item.UserStatus == "No" && item.Status == "Inactive") || (item.UserStatus == "No" && item.Status == ""))
+                                        {
+                                    <tr>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.PersonName)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Title)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Role)
+                                        </td>
+
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Email)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Phone)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.UserStatus)
+                                        </td>
+                                        <td>
+                                            @Html.ActionLink("Edit", "Edit", new { personid = item.PersonID, @class = "btn btn-success" }, new { @class = "actionlink" })
+                                        </td>
+                                        @*<td>
+                                            @Html.ActionLink("Make Active", "ActivePeoples", new { personid = item.PersonID, companyid = @Session["companyid"] }, new { @class = "actionlink" })
+                                        </td>*@
+                                    </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div id="pageNavPositions" style="padding-top: 20px" align="center">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+
+
+
+
+</div>
+
+<script type="text/javascript">
+
+    var pager = new Pager('tablepagingss', 10);
+    pager.init();
+    pager.showPageNav('pager', 'pageNavPositions');
+    pager.showPage(1);
+</script>

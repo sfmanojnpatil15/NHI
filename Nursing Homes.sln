@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Express 14 for Web
+VisualStudioVersion = 14.0.23107.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nursing_Homes", "Nursing Homes\Nursing_Homes.csproj", "{9FA38CC0-4767-4A04-B96E-D0F1EABECA8C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9FA38CC0-4767-4A04-B96E-D0F1EABECA8C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9FA38CC0-4767-4A04-B96E-D0F1EABECA8C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9FA38CC0-4767-4A04-B96E-D0F1EABECA8C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9FA38CC0-4767-4A04-B96E-D0F1EABECA8C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C2B56084-35BD-40F8-88B8-96DB4ADF7DE0}
+	EndGlobalSection
+EndGlobal

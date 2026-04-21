@@ -1,0 +1,554 @@
+﻿@model Nursing_Homes.CRMWebService.person
+
+@{
+    ViewBag.Title = "PersonEdit";
+}
+
+<h2>PersonEdit</h2>
+<link href='https://fonts.googleapis.com/css?family=Source Sans Pro' rel='stylesheet'>
+@using (Html.BeginForm()) {
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <fieldset>
+        <legend>person</legend>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.accountid)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.accountid)
+            @Html.ValidationMessageFor(model => model.accountid)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.accountidSpecified)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.accountidSpecified)
+            @Html.ValidationMessageFor(model => model.accountidSpecified)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.accounts)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.accounts)
+            @Html.ValidationMessageFor(model => model.accounts)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.business)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.business)
+            @Html.ValidationMessageFor(model => model.business)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.channelid)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.channelid)
+            @Html.ValidationMessageFor(model => model.channelid)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.channelidSpecified)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.channelidSpecified)
+            @Html.ValidationMessageFor(model => model.channelidSpecified)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.clinical)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.clinical)
+            @Html.ValidationMessageFor(model => model.clinical)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.companyid)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.companyid)
+            @Html.ValidationMessageFor(model => model.companyid)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.companyidSpecified)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.companyidSpecified)
+            @Html.ValidationMessageFor(model => model.companyidSpecified)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.conflictresdate)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.conflictresdate)
+            @Html.ValidationMessageFor(model => model.conflictresdate)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.conflictresdateSpecified)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.conflictresdateSpecified)
+            @Html.ValidationMessageFor(model => model.conflictresdateSpecified)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.createdby)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.createdby)
+            @Html.ValidationMessageFor(model => model.createdby)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.createdbySpecified)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.createdbySpecified)
+            @Html.ValidationMessageFor(model => model.createdbySpecified)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.createddate)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.createddate)
+            @Html.ValidationMessageFor(model => model.createddate)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.createddateSpecified)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.createddateSpecified)
+            @Html.ValidationMessageFor(model => model.createddateSpecified)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.department)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.department)
+            @Html.ValidationMessageFor(model => model.department)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.financial)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.financial)
+            @Html.ValidationMessageFor(model => model.financial)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.firstname)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.firstname)
+            @Html.ValidationMessageFor(model => model.firstname)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.funding)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.funding)
+            @Html.ValidationMessageFor(model => model.funding)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.gardavetting)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.gardavetting)
+            @Html.ValidationMessageFor(model => model.gardavetting)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.gender)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.gender)
+            @Html.ValidationMessageFor(model => model.gender)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.hr)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.hr)
+            @Html.ValidationMessageFor(model => model.hr)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.intforeignid)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.intforeignid)
+            @Html.ValidationMessageFor(model => model.intforeignid)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.intid)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.intid)
+            @Html.ValidationMessageFor(model => model.intid)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.intidSpecified)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.intidSpecified)
+            @Html.ValidationMessageFor(model => model.intidSpecified)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.intlastsyncdate)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.intlastsyncdate)
+            @Html.ValidationMessageFor(model => model.intlastsyncdate)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.intlastsyncdateSpecified)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.intlastsyncdateSpecified)
+            @Html.ValidationMessageFor(model => model.intlastsyncdateSpecified)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.lastname)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.lastname)
+            @Html.ValidationMessageFor(model => model.lastname)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.librarydir)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.librarydir)
+            @Html.ValidationMessageFor(model => model.librarydir)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.mailrestriction)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.mailrestriction)
+            @Html.ValidationMessageFor(model => model.mailrestriction)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.marketing)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.marketing)
+            @Html.ValidationMessageFor(model => model.marketing)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.middlename)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.middlename)
+            @Html.ValidationMessageFor(model => model.middlename)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.nhievents)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.nhievents)
+            @Html.ValidationMessageFor(model => model.nhievents)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.nhimeetings)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.nhimeetings)
+            @Html.ValidationMessageFor(model => model.nhimeetings)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.optout)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.optout)
+            @Html.ValidationMessageFor(model => model.optout)
+        </div>
+
+        @Html.HiddenFor(model => model.personid)
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.personidSpecified)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.personidSpecified)
+            @Html.ValidationMessageFor(model => model.personidSpecified)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.primaryaddressid)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.primaryaddressid)
+            @Html.ValidationMessageFor(model => model.primaryaddressid)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.primaryaddressidSpecified)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.primaryaddressidSpecified)
+            @Html.ValidationMessageFor(model => model.primaryaddressidSpecified)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.primaryuserid)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.primaryuserid)
+            @Html.ValidationMessageFor(model => model.primaryuserid)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.primaryuseridSpecified)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.primaryuseridSpecified)
+            @Html.ValidationMessageFor(model => model.primaryuseridSpecified)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.procurement)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.procurement)
+            @Html.ValidationMessageFor(model => model.procurement)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.promote)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.promote)
+            @Html.ValidationMessageFor(model => model.promote)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.recruitment)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.recruitment)
+            @Html.ValidationMessageFor(model => model.recruitment)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.regulation)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.regulation)
+            @Html.ValidationMessageFor(model => model.regulation)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.representation)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.representation)
+            @Html.ValidationMessageFor(model => model.representation)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.role)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.role)
+            @Html.ValidationMessageFor(model => model.role)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.salutation)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.salutation)
+            @Html.ValidationMessageFor(model => model.salutation)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.secterr)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.secterr)
+            @Html.ValidationMessageFor(model => model.secterr)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.source)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.source)
+            @Html.ValidationMessageFor(model => model.source)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.status)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.status)
+            @Html.ValidationMessageFor(model => model.status)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.suffix)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.suffix)
+            @Html.ValidationMessageFor(model => model.suffix)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.territory)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.territory)
+            @Html.ValidationMessageFor(model => model.territory)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.timestamp)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.timestamp)
+            @Html.ValidationMessageFor(model => model.timestamp)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.timestampSpecified)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.timestampSpecified)
+            @Html.ValidationMessageFor(model => model.timestampSpecified)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.title)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.title)
+            @Html.ValidationMessageFor(model => model.title)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.titlecode)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.titlecode)
+            @Html.ValidationMessageFor(model => model.titlecode)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.training)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.training)
+            @Html.ValidationMessageFor(model => model.training)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.updatedby)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.updatedby)
+            @Html.ValidationMessageFor(model => model.updatedby)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.updatedbySpecified)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.updatedbySpecified)
+            @Html.ValidationMessageFor(model => model.updatedbySpecified)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.updateddate)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.updateddate)
+            @Html.ValidationMessageFor(model => model.updateddate)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.updateddateSpecified)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.updateddateSpecified)
+            @Html.ValidationMessageFor(model => model.updateddateSpecified)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.uploaddate)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.uploaddate)
+            @Html.ValidationMessageFor(model => model.uploaddate)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.uploaddateSpecified)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.uploaddateSpecified)
+            @Html.ValidationMessageFor(model => model.uploaddateSpecified)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.website)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.website)
+            @Html.ValidationMessageFor(model => model.website)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.workflowid)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.workflowid)
+            @Html.ValidationMessageFor(model => model.workflowid)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.workflowidSpecified)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.workflowidSpecified)
+            @Html.ValidationMessageFor(model => model.workflowidSpecified)
+        </div>
+
+        <p>
+            <input type="submit" value="Save" />
+        </p>
+    </fieldset>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>

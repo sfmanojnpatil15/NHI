@@ -1,0 +1,2414 @@
+<?xml version="1.0" encoding="utf-8"?>
+<definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:typens="http://tempuri.org/type" xmlns:wsdlns="http://tempuri.org/wsdl/" targetNamespace="http://tempuri.org/type" xmlns="http://schemas.xmlsoap.org/wsdl/">
+  <types>
+    <xsd:schema xmlns="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://tempuri.org/type">
+      <xsd:complexType name="ewarebase" abstract="true">
+        <xsd:sequence />
+      </xsd:complexType>
+      <xsd:simpleType name="crmrecordtype">
+        <xsd:restriction base="xsd:string">
+          <xsd:enumeration value="string" />
+          <xsd:enumeration value="datetime" />
+          <xsd:enumeration value="integer" />
+          <xsd:enumeration value="decimal" />
+          <xsd:enumeration value="crmrecord" />
+          <xsd:enumeration value="multiselectfield" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:complexType name="ewarebaselist">
+        <xsd:sequence>
+          <xsd:element name="entityname" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="records" type="typens:ewarebase" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="idbase" abstract="true">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase" />
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="attendeerecord">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="assignedto" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="attendeerecordid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="comment" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="company" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="dateconfirmed" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="emailid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="event" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="lastname" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="name" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="noofppl" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="person" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="present" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="rejectioncause" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="secterr" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="status" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="subeventid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="cases">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="assigneduserid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="caseid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="ces_query" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="ces_querytype" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="channelid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="closed" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="closedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="customerref" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="foundver" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="notifytime" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="opened" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="openedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="primaryaccountid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="primarycompanyid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="primarypersonid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="priority" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="problemnote" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="problemtype" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="product" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="productarea" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="productid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="referenceid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="secterr" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="serialnumber" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="slaambercloseby" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="slacloseby" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="slaid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="slaseverity" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="solutionnote" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="solutiontype" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="source" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="stage" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="status" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="targetclose" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="targetver" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="workflowid" type="xsd:int" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="communication">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="action" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="bcc" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="caseid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="cc" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="channelid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="communicationid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="completedtime" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="crmonly" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="datetime" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="docdir" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="docname" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="email" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="emaillinkscreated" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="exception" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="from" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="gardavetting" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="hasattachments" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="isalldayevent" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="ishtml" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="isreplytomsgid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="isstub" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="leadid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="location" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="mailchimpcampaignid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="meetingid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="messageid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="note" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="notifydelta" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="notifytime" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="opportunityid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="orderid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="organizer" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="originaldatetime" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="originaltodatetime" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="outcome" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="outlookid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="percentcomplete" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="priority" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="private" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="quoteid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="recurrenceid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="replyto" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="secterr" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="smsmessagesent" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="smsnotification" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="solutionid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="status" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="subject" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="targetlistid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="taskreminder" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="to" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="todatetime" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="type" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="waveitemid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="workflowid" type="xsd:int" />
+              <xsd:element minOccurs="0" name="userid" nillable="true" type="xsd:int" />
+              <xsd:element minOccurs="0" name="companyid" nillable="true" type="xsd:int" />
+              <xsd:element minOccurs="0" name="personid" nillable="true" type="xsd:int" />
+              <xsd:element minOccurs="0" name="addressid" nillable="true" type="xsd:int" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="company">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" name="people" nillable="true" type="typens:ewarebaselist" />
+              <xsd:element minOccurs="0" name="address" nillable="true" type="typens:ewarebaselist" />
+              <xsd:element minOccurs="0" name="email" nillable="true" type="typens:ewarebaselist" />
+              <xsd:element minOccurs="0" name="phone" nillable="true" type="typens:ewarebaselist" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="acceptpolicycharter" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="acceptpolicycharternames" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="acceptpolicychartertitle" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="allowpayment" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="allowpayonaccount" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="balance" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="balance_cid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="bcal_calendarid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="ces_acccode" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="ces_groupname" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="ces_member_status" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="ces_partofgroup" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="channelid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="companyid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="county" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="currencyid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="employees" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="groupcompany" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="hsecho" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="hset_holidaysetid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="indcode" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intforeignid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intlastsyncdate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="invoicebygroup" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="iscrmcompany" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="isgroupcompany" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="joiningdate" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="lastreminderdate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="librarydir" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="mailrestriction" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="maxbeds" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="membershipenddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="membershipstart" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="membershipstatus" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="mscounty" type="typens:multiselectfield" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="name" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="nhiregion" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="noofbeds" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="nursinghomedescription" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="nursinghomename" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="optout" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="partofgroup" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="password" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="payterms" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="pricinglistid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="primaryaccountid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="primaryaddressid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="primarypersonid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="primaryuserid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="privvol" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="promote" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="reference" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="registeredbeds" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="renewalreminder" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="revenue" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="salesrepr" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="secterr" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="sector" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="signature" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="slaid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="source" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="stage" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="status" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="synchstatus" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="territory" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="tradingname" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="type" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="uploaddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="username" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="vacancies" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="website" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="workflowid" type="xsd:int" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="events">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="budget" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="budget_cid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="date" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="eventid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="eventpublishedflag" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="maxnoofseats" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="name" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="noofseats" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="payment" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="paymnet" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="reclink" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="recordingurl" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="region" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="secterr" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="status" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="teamid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="totalnoofseats" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="type" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="userid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="workflowid" type="xsd:int" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="gardavetting">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="affiliateorganisation" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="amountpaid" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="applicationtype" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="channelid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="company" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="confirmemail" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="confirmemail2" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="contactnumber" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="dateclosed" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="dateofbirth" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="dateofconsent" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="dateofconsent1" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="dateopened" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="declarationofconsent1" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="declarationofconsent2" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="dummy" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="dummy1" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="dummy2" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="dummy3" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="email" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="firstname" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="gardareturnedreason" type="typens:multiselectfield" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="gardavettingid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="gardavettingtype" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="jobtitle" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="line1" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="line2" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="line3" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="line4" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="line5" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="linkwithappdate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="mailflag" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="memberstatus" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="middlename" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="name" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="nhirefno" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="nursinghome" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="ofnofixedabode" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="parentcontactno" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="parentemail" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="paymentamount" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="paymentdetails" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="paymenttype" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="person" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="postcode" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="reasonupdate" type="typens:multiselectfield" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="refno" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="secterr" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="status" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="surname" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatestatusfield" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="userid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="vettinginvitationissue" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="workflowid" type="xsd:int" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="lead">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="addressuszipplusfour" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="assigneduserid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="channelid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="closed" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="companyaddress1" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="companyaddress2" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="companyaddress3" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="companyaddress4" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="companycity" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="companycountry" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="companyemployees" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="companyindustry" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="companymatch" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="companyname" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="companypostcode" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="companyrevenue" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="companystate" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="companywebsite" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="datauploadid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="decisiontimeframe" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="details" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="leadid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="mailrestriction" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="mainproductinterest" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="notifytime" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="opened" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="opportunityid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="optout" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="personemail" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="personfaxareacode" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="personfaxcountrycode" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="personfaxnumber" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="personfirstname" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="personlastname" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="personmiddlename" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="personphoneareacode" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="personphonecountrycode" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="personphonenumber" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="personsalutation" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="persontitle" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="primarycompanyid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="primarypersonid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="priority" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="rateddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="rating" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="reasonnotinterested" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="secterr" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="sector" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="source" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="stage" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="status" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="type" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="uploaddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="waveitemid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="workflowid" type="xsd:int" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="opportunity">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="assigneduserid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="certainty" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="channelid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="closed" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="currency" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="customerref" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="decisiontimeframe" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="forecast" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="forecast_cid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="leadid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="nodiscamtsum" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="nodiscamtsum_cid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="note" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="notifytime" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="opened" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="opportunityid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="primaryaccountid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="primarycompanyid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="primarypersonid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="priority" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="product" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="scenario" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="scrmcompetitor" type="typens:multiselectfield" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="scrmiscrosssell" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="scrmoriginaloppoid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="scrmreasonforloss" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="scrmwinner" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="secterr" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="smssent" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="source" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="stage" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="status" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="targetclose" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="total" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="total_cid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="totalorders" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="totalorders_cid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="totalquotes" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="totalquotes_cid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="type" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="waveitemid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="workflowid" type="xsd:int" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="orders">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" name="orderitems" nillable="true" type="typens:ewarebaselist" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="associatedid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="billaddress" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="billingname" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="carrdept" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="carrgross" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="carrgross_cid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="carrnet" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="carrnet_cid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="carrtax" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="carrtax_cid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="carrtaxcode" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="conflictresdate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="consignee" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="contactid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="currency" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="discountamt" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="discountpc" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="discounttype" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="donotreprice" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="dummy" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="exchratestr" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="expiredelivery" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="grossamt" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intforeignid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intlastsyncdate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="isquote" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="lineitemdisc" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="nettamt" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="nodiscamt" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="opened" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="opportunityid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="orderquoteid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="orderstatus" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="ordertype" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="payterms" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="poref" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="pricinglistid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="promote" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="reference" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="repricenotify" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="repricingstatus" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="rollup" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="salesrepr" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="secterr" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="settledisc" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="settlementdays" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="shipaddress" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="shipmethod" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="shippingname" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="status" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="synchmessage" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="synchstatus" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="takenby" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="tax" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="tax_cid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="taxrate" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="workflowid" type="xsd:int" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="payment">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="address1" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="address2" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="address3" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="address4" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="address5" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="amount" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="amount_cid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="cardholdername" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="cardnumber" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="cardtype" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="city" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="companyid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="country" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="currency" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="downloadtemplate" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="eventid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="expirydate" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="firstname" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="lastname" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="listprice" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="month" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="orderno" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="orderrefno" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="paymentid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="paymentmode" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="paymentstatus" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="personid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="postcode" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="pricinglist" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="prodfamily" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="product" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="qty" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="quotedprice" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="secterr" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="securitycode" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="securitykey" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="stage" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="state" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="status" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="totalquotedprice" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="transactionkey" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="txauthno" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="uom" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="vendortxcode" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="year" type="xsd:string" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="person">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" name="address" nillable="true" type="typens:ewarebaselist" />
+              <xsd:element minOccurs="0" name="email" nillable="true" type="typens:ewarebaselist" />
+              <xsd:element minOccurs="0" name="phone" nillable="true" type="typens:ewarebaselist" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="personid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="companyid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="primaryaddressid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="primaryuserid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="salutation" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="firstname" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="lastname" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="middlename" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="suffix" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="gender" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="title" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="titlecode" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="department" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="status" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="source" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="territory" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="website" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="mailrestriction" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="librarydir" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="channelid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="uploaddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="secterr" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="workflowid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="accountid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intforeignid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intlastsyncdate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="promote" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="conflictresdate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="optout" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="c_test" type="typens:multiselectfield" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="role" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="regulation" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="funding" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="financial" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="representation" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="training" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="recruitment" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="gardavetting" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="clinical" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="marketing" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="hr" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="business" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="procurement" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="accounts" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="nhimeetings" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="nhievents" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="username" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="password" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="isenabled" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="personsecurity" type="typens:multiselectfield" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="menu_groupddetails" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="menu_mynursinghome" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="menu_mypeopleadmin" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="menu_myvetting" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="menu_mypayments" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="menu_events" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="menu_recruitment" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="menu_myqueries" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="menu_mytraining" type="xsd:string" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="quotes">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" name="quoteitems" nillable="true" type="typens:ewarebaselist" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="associatedid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="billaddress" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="conflictresdate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="consignee" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="contactid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="currency" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="discountamt" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="discountpc" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="discounttype" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="donotreprice" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="expiredelivery" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="grossamt" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intforeignid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intlastsyncdate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="isquote" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="lineitemdisc" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="nettamt" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="nodiscamt" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="opened" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="opportunityid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="orderquoteid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="payterms" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="poref" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="pricinglistid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="promote" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="reference" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="repricenotify" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="repricingstatus" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="rollup" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="salesrepr" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="secterr" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="shipaddress" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="shipmethod" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="status" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="synchmessage" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="synchstatus" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="tax" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="tax_cid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="taxrate" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="workflowid" type="xsd:int" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="accessrights">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="accessrightsid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="accountinginvoicing" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="directorofnursing" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="owner" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="portaladministrator" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="registeredprovider" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="companyid" type="xsd:int" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="address">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="address1" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="address2" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="address3" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="address4" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="address5" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="addressid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="channelid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="city" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="country" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intforeignid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intlastsyncdate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="postcode" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="promote" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="state" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="uszipplusfour" type="xsd:string" />
+              <xsd:element minOccurs="0" name="companyid" nillable="true" type="xsd:int" />
+              <xsd:element minOccurs="0" name="personid" nillable="true" type="xsd:int" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="address_link">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="accountid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="addressid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="addresslinkid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="companyid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="personid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="type" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="comm_link">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="comm_accountid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="comm_communicationid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="comm_companyid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="comm_initialwave" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="comm_leadid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="comm_notifytime" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="comm_orderid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="comm_personid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="comm_quoteid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="comm_userid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="comm_waveresponse" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="commlinkid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="entityid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="externalpersonid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="isexternalattendee" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="massemailsent" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="recipient" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="recordid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="reminder" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="smsmessagesent" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="status" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="crmemailphonedata">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="dataid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="emailaddress" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="emailid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="entityid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="faxareacode" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="faxcountrycode" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="faxfullnumber" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="faxid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="faxnumber" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="phoneareacode" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="phonecountrycode" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="phonefullnumber" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="phoneid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="phonenumber" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="recordid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="currency">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="currencyid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="decimalprecision" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="rate" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="symbol" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="custom_captions">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="captionid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="code" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="component" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="context" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="cs" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="de" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="deviceid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="du" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="es" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="family" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="familytype" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="fr" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="integrationid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="jp" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="order" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="system" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="uk" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="us" type="xsd:string" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="custom_emailaddress">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="adminaddress" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="api" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="assigneduser" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="channelid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="component" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="defaultruleaction" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="displayname" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="emailaddress" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="emserviceid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="enabled" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="enabledforoutbound" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="enabledforreplyto" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="ewarelogon" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="ewarepassword" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="feedbackonfailure" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="feedbackonsuccess" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="fromchannelrestriction" type="typens:multiselectfield" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="fromuserrestriction" type="typens:multiselectfield" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="lastchecktime" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="password" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="pop3port" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="replytochannelrestrict" type="typens:multiselectfield" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="replytouserrestriction" type="typens:multiselectfield" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="server" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="smtppassword" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="smtpport" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="smtpserver" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="smtpusername" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="template" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="username" type="xsd:string" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="custom_sysparams">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="component" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="id" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="name" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="value" type="xsd:string" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="email">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="type" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="channelid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="emailaddress" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="emailid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intforeignid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intlastsyncdate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="promote" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="emailtemplates">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="bcc" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="cc" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="comm_email" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="comm_from" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="comm_note" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="comm_replyto" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="entity" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="id" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="name" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="to" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="library">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="accountid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="active" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="attendeeid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="campaignid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="caseid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="category" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="channelid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="communicationid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="companyid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="emailtemplateid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="entity" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="eventid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="filename" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="filepath" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="filesize" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="gardavettingid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="global" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="isinlineimage" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="language" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="lastaccessed" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="leadid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="libraryid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="mergetemplate" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="note" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="opportunityid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="orderid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="personid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="private" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="quoteid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="solutionid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="status" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="type" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="userid" type="xsd:int" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="newproduct">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" name="pricing" nillable="true" type="typens:ewarebaselist" />
+              <xsd:element minOccurs="0" name="uomcategorycollection" nillable="true" type="typens:ewarebase" />
+              <xsd:element minOccurs="0" name="productfamilyname" nillable="true" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="active" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="code" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="integrationid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intforeignid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intlastsyncdate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="name" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="price" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="productfamilyid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="productid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="promote" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="taxcode" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="uomcategory" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="notes">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="channelid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="foreignid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="foreigntableid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="note" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="noteid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="opportunityitem">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="channelid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="discount" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="discount_cid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="opportunityid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="opportunityitemid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="originallistprice" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="originallistprice_cid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="productid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="quantity" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="quotedprice" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="quotedprice_cid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="quotedpricetotal" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="quotedpricetotal_cid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="orderitems">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="amountnet_cid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="amounttax" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="amounttax_cid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="costprice_cid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="discount" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="discountrate" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="discountratestr" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="discountsum" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="donotreprice" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="erplocation" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="grossprofit" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="grossprofit_cid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intforeignid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intlastsyncdate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="l50listprice" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="l50listprice_cid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="lineitemid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="linenumber" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="linetype" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="listprice" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="markupamount_cid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="orderquoteid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="productfamilyid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="productid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="promote" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="qtydiscrate" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="quantity" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="quotedprice" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="quotedpricetotal" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="ratetax" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="repricingstatus" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="synchmessage" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="tax" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="tax_cid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="taxcode" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="taxrate" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="uomid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="person_link">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="accountid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="companyid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="personid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="personlinkid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="type" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="phone">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="type" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="areacode" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="channelid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="countrycode" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intforeignid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intlastsyncdate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="number" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="phoneid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="promote" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="pricing">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" name="pricingfamilyname" nillable="true" type="xsd:string" />
+              <xsd:element minOccurs="0" name="uomname" nillable="true" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="active" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intforeignid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intlastsyncdate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="price" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="price_cid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="pricingid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="pricinglistid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="productid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="promote" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="uomid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="pricinglist">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="active" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="defaultvalue" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="erpdefaultvalue" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="integrationid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intforeignid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intlastsyncdate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="name" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="pricinglistid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="promote" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="productfamily">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="active" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="integrationid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intforeignid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intlastsyncdate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="name" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="productfamilyid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="promote" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="quoteitems">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="discount" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="discountrate" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="discountsum" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="donotreprice" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="erplocation" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intforeignid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intlastsyncdate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="lineitemid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="linenumber" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="linetype" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="listprice" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="orderquoteid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="productfamilyid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="productid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="promote" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="quantity" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="quotedprice" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="quotedpricetotal" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="repricingstatus" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="synchmessage" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="tax" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="tax_cid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="taxrate" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="uomid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="registerednursinghomes">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="companyid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="eventid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="id" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="personid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="subevents">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="availableseats" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="date" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="events" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="maxseatspernh" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="name" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="noofattendee" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="status" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="subeventid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="totalnoofseats" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="uom">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="active" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="defaultvalue" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="familyid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="integrationid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intforeignid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intlastsyncdate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="name" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="promote" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="units" type="xsd:double" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="uomid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="uomfamily">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" name="uoms" nillable="true" type="typens:ewarebaselist" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="active" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createdby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="defaultvalue" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="familyid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="integrationid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intforeignid" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intid" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="intlastsyncdate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="name" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="promote" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="timestamp" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updatedby" type="xsd:int" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="users">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" maxOccurs="1" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="firstname" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="lastname" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="logon" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="updateddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" maxOccurs="1" name="userid" type="xsd:int" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:simpleType name="territorycode">
+        <xsd:restriction base="xsd:string">
+          <xsd:enumeration value="Worldwide" />
+          <xsd:enumeration value="US &amp; Canada" />
+          <xsd:enumeration value="US East" />
+          <xsd:enumeration value="US Central" />
+          <xsd:enumeration value="US West" />
+          <xsd:enumeration value="Canada" />
+          <xsd:enumeration value="Europe" />
+          <xsd:enumeration value="Ireland" />
+          <xsd:enumeration value="Holland" />
+          <xsd:enumeration value="U.K." />
+          <xsd:enumeration value="Marketing" />
+          <xsd:enumeration value="Marketing - Europe" />
+          <xsd:enumeration value="Marketing - US" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:element name="logon">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="username" type="xsd:string" />
+            <xsd:element name="password" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="logonresult">
+        <xsd:sequence>
+          <xsd:element name="sessionid" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="logonresponsetype">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="result" type="typens:logonresult" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="logoff">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="sessionId" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="logoffresult">
+        <xsd:sequence>
+          <xsd:element name="success" type="xsd:boolean" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="logoffresponsetype">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="result" type="typens:logoffresult" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SessionHeader">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="sessionId" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="add">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="entityname" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="unbounded" name="records" type="typens:ewarebase" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="addresult">
+        <xsd:sequence>
+          <xsd:element minOccurs="1" maxOccurs="unbounded" name="records" type="typens:idbase" />
+          <xsd:element name="size" type="xsd:int" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="addresponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" name="result" type="typens:addresult" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="delete">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="entityname" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="unbounded" name="records" type="typens:ewarebase" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="deleteresult">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="deletesuccess" type="xsd:boolean" />
+          <xsd:element name="numberdeleted" type="xsd:int" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="deleteresponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="result" type="typens:deleteresult" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="update">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" name="entityname" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="unbounded" name="records" type="typens:ewarebase" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="updateresult">
+        <xsd:sequence>
+          <xsd:element minOccurs="1" name="updatesuccess" type="xsd:boolean" />
+          <xsd:element minOccurs="1" name="numberupdated" type="xsd:int" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="updateresponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" name="result" type="typens:updateresult" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="query">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" name="queryString" type="xsd:string" />
+            <xsd:element minOccurs="1" name="entityname" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="queryresult">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="records" type="typens:ewarebase" />
+          <xsd:element name="size" type="xsd:int" />
+          <xsd:element name="more" type="xsd:boolean" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="queryresponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="result" type="typens:queryresult" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="next">
+        <xsd:complexType />
+      </xsd:element>
+      <xsd:element name="nextresponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="result" type="typens:queryresult" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="queryentity">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" name="id" type="xsd:int" />
+            <xsd:element minOccurs="1" name="entityname" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="queryentityresult">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="records" type="typens:ewarebase" />
+          <xsd:element name="size" type="xsd:int" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="queryentityresponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" name="result" type="typens:queryentityresult" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="aisid">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" name="createddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" name="updateddate" type="xsd:dateTime" />
+              <xsd:element minOccurs="0" name="id" type="xsd:int" />
+              <xsd:element minOccurs="0" name="deleted" type="xsd:boolean" />
+              <xsd:element minOccurs="0" name="updated" type="xsd:boolean" />
+              <xsd:element minOccurs="0" name="added" type="xsd:boolean" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:element name="queryid">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" name="queryString" type="xsd:string" />
+            <xsd:element minOccurs="1" name="entityname" type="xsd:string" />
+            <xsd:element minOccurs="1" name="orderby" type="xsd:string" />
+            <xsd:element minOccurs="0" name="journaltoken" type="xsd:dateTime" />
+            <xsd:element minOccurs="1" name="showdeletedrecords" type="xsd:boolean" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="queryidresult">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="records" type="typens:aisid" />
+          <xsd:element name="size" type="xsd:int" />
+          <xsd:element name="more" type="xsd:boolean" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="queryidresponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" name="result" type="typens:queryidresult" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="nextqueryid">
+        <xsd:complexType />
+      </xsd:element>
+      <xsd:complexType name="crmrecord">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:sequence>
+              <xsd:element name="entityname" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="unbounded" name="records" type="typens:recordfield" />
+            </xsd:sequence>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="recordfield">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:sequence>
+              <xsd:element minOccurs="0" name="name" type="xsd:string" />
+              <xsd:element minOccurs="0" name="type" type="typens:crmrecordtype" />
+              <xsd:element minOccurs="0" name="value" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="unbounded" name="records" type="typens:crmrecord" />
+            </xsd:sequence>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:element name="addrecord">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" name="entityname" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="unbounded" name="records" type="typens:ewarebase" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="addrecordresponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" name="result" type="typens:addresult" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="updaterecord">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" name="entityname" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="unbounded" name="records" type="typens:ewarebase" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="updaterecordresponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" name="result" type="typens:updateresult" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="queryrecord">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" name="fieldlist" type="xsd:string" />
+            <xsd:element minOccurs="1" name="queryString" type="xsd:string" />
+            <xsd:element minOccurs="1" name="entityname" type="xsd:string" />
+            <xsd:element minOccurs="1" name="orderby" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="queryrecordresult">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="records" type="typens:crmrecord" />
+          <xsd:element name="size" type="xsd:int" />
+          <xsd:element name="more" type="xsd:boolean" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="queryrecordresponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" name="result" type="typens:queryrecordresult" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="nextqueryrecord">
+        <xsd:complexType />
+      </xsd:element>
+      <xsd:element name="nextqueryrecordresponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" name="result" type="typens:queryrecordresult" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="queryidnodate">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" name="queryString" type="xsd:string" />
+            <xsd:element minOccurs="1" name="entityname" type="xsd:string" />
+            <xsd:element minOccurs="1" name="showdeletedrecords" type="xsd:boolean" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="queryidnodateresult">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="records" type="typens:aisid" />
+          <xsd:element name="size" type="xsd:int" />
+          <xsd:element name="more" type="xsd:boolean" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="queryidnodateresponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" name="result" type="typens:queryidnodateresult" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="nextqueryidnodate">
+        <xsd:complexType />
+      </xsd:element>
+      <xsd:element name="getversionstring" />
+      <xsd:complexType name="getversionstringresult">
+        <xsd:sequence>
+          <xsd:element name="versionstring" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getversionstringresponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" name="result" type="typens:getversionstringresult" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="getdropdownvalues">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="entityname" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="dropdownvalues">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="records" type="xsd:string" />
+          <xsd:element minOccurs="0" name="fieldname" type="xsd:string" />
+          <xsd:element minOccurs="0" name="entityname" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="dropdownvaluesresult">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="records" type="typens:dropdownvalues" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getdropdownvaluesresponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" name="result" type="typens:dropdownvaluesresult" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="crmfield">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" name="length" type="xsd:int" />
+              <xsd:element minOccurs="0" name="required" type="xsd:boolean" />
+              <xsd:element minOccurs="0" name="name" type="xsd:string" />
+              <xsd:element minOccurs="0" name="type" type="xsd:string" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:element name="getmetadata">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="entityname" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="getallmetadata">
+        <xsd:complexType>
+          <xsd:sequence />
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="tableinfo">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="tablename" type="xsd:string" />
+          <xsd:element minOccurs="0" name="prefix" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="records" type="typens:crmfield" />
+          <xsd:element name="size" type="xsd:int" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getmetadataresult">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="records" type="typens:crmfield" />
+          <xsd:element name="size" type="xsd:int" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getmetadataresponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" name="result" type="typens:getmetadataresult" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="getallmetadataresult">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="tables" type="typens:tableinfo" />
+          <xsd:element name="size" type="xsd:int" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getallmetadataresponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" name="result" type="typens:getallmetadataresult" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="addresource">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="entityname" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="unbounded" name="records" type="typens:ewarebase" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="addresourceresult">
+        <xsd:sequence>
+          <xsd:element minOccurs="1" maxOccurs="unbounded" name="records" type="typens:idbase" />
+          <xsd:element name="size" type="xsd:int" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="addresourceresponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" name="result" type="typens:addresourceresult" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="aresource">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:all>
+              <xsd:element minOccurs="0" name="firstname" type="xsd:string" />
+              <xsd:element minOccurs="0" name="lastname" type="xsd:string" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="aresourceid">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:idbase">
+            <xsd:all>
+              <xsd:element name="resourceid" type="xsd:int" />
+              <xsd:element minOccurs="0" name="firstname" type="xsd:string" />
+              <xsd:element minOccurs="0" name="lastname" type="xsd:string" />
+              <xsd:element name="logon" type="xsd:string" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="multiselectfield">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:ewarebase">
+            <xsd:sequence>
+              <xsd:element minOccurs="0" name="multiselectfieldname" type="xsd:string" />
+              <xsd:element minOccurs="0" maxOccurs="unbounded" name="records" type="xsd:string" />
+            </xsd:sequence>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="crmid">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="typens:idbase">
+            <xsd:all>
+              <xsd:element name="crmid" type="xsd:int" />
+            </xsd:all>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:element name="columnwidth">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="entityname" type="xsd:string" />
+            <xsd:element name="columnname" type="xsd:string" />
+            <xsd:element name="width" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="columnwidthresult">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="success" type="xsd:boolean" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="columnwidthresponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="result" type="typens:columnwidthresult" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </types>
+  <message name="logonrequest">
+    <part name="parameters" element="typens:logon" />
+  </message>
+  <message name="logonresponsetype">
+    <part name="parameters" element="typens:logonresponsetype" />
+  </message>
+  <message name="logoffrequest">
+    <part name="parameters" element="typens:logoff" />
+  </message>
+  <message name="logoffresponsetype">
+    <part name="parameters" element="typens:logoffresponsetype" />
+  </message>
+  <message name="Header">
+    <part name="SessionHeader" element="typens:SessionHeader" />
+  </message>
+  <message name="nextrequest">
+    <part name="parameters" element="typens:next" />
+  </message>
+  <message name="nextresponse">
+    <part name="parameters" element="typens:nextresponse" />
+  </message>
+  <message name="nextqueryrecordrequest">
+    <part name="parameters" element="typens:nextqueryrecord" />
+  </message>
+  <message name="nextqueryrecordresponse">
+    <part name="parameters" element="typens:nextqueryrecordresponse" />
+  </message>
+  <message name="queryidrequest">
+    <part name="parameters" element="typens:queryid" />
+  </message>
+  <message name="queryidresponse">
+    <part name="parameters" element="typens:queryidresponse" />
+  </message>
+  <message name="queryrecordrequest">
+    <part name="parameters" element="typens:queryrecord" />
+  </message>
+  <message name="queryrecordresponse">
+    <part name="parameters" element="typens:queryrecordresponse" />
+  </message>
+  <message name="queryidnodaterequest">
+    <part name="parameters" element="typens:queryidnodate" />
+  </message>
+  <message name="queryidnodateresponse">
+    <part name="parameters" element="typens:queryidnodateresponse" />
+  </message>
+  <message name="queryentityrequest">
+    <part name="parameters" element="typens:queryentity" />
+  </message>
+  <message name="queryentityresponse">
+    <part name="parameters" element="typens:queryentityresponse" />
+  </message>
+  <message name="queryrequest">
+    <part name="parameters" element="typens:query" />
+  </message>
+  <message name="queryresponse">
+    <part name="parameters" element="typens:queryresponse" />
+  </message>
+  <message name="addrequest">
+    <part name="parameters" element="typens:add" />
+  </message>
+  <message name="addresponse">
+    <part name="parameters" element="typens:addresponse" />
+  </message>
+  <message name="addrecordrequest">
+    <part name="parameters" element="typens:addrecord" />
+  </message>
+  <message name="addrecordresponse">
+    <part name="parameters" element="typens:addrecordresponse" />
+  </message>
+  <message name="updaterecordrequest">
+    <part name="parameters" element="typens:updaterecord" />
+  </message>
+  <message name="updaterecordresponse">
+    <part name="parameters" element="typens:updaterecordresponse" />
+  </message>
+  <message name="deleterequest">
+    <part name="parameters" element="typens:delete" />
+  </message>
+  <message name="deleteresponse">
+    <part name="parameters" element="typens:deleteresponse" />
+  </message>
+  <message name="updaterequest">
+    <part name="parameters" element="typens:update" />
+  </message>
+  <message name="updateresponse">
+    <part name="parameters" element="typens:updateresponse" />
+  </message>
+  <message name="addresourcerequest">
+    <part name="parameters" element="typens:addresource" />
+  </message>
+  <message name="addresourceresponse">
+    <part name="parameters" element="typens:addresourceresponse" />
+  </message>
+  <message name="columnwidthrequest">
+    <part name="parameters" element="typens:columnwidth" />
+  </message>
+  <message name="columnwidthresponse">
+    <part name="parameters" element="typens:columnwidthresponse" />
+  </message>
+  <message name="getmetadatarequest">
+    <part name="parameters" element="typens:getmetadata" />
+  </message>
+  <message name="getmetadataresponse">
+    <part name="parameters" element="typens:getmetadataresponse" />
+  </message>
+  <message name="getallmetadatarequest">
+    <part name="parameters" element="typens:getallmetadata" />
+  </message>
+  <message name="getallmetadataresponse">
+    <part name="parameters" element="typens:getallmetadataresponse" />
+  </message>
+  <message name="getdropdownvaluesrequest">
+    <part name="parameters" element="typens:getdropdownvalues" />
+  </message>
+  <message name="getdropdownvaluesresponse">
+    <part name="parameters" element="typens:getdropdownvaluesresponse" />
+  </message>
+  <message name="getversionstringrequest">
+    <part name="parameters" element="typens:getversionstring" />
+  </message>
+  <message name="getversionstringresponse">
+    <part name="parameters" element="typens:getversionstringresponse" />
+  </message>
+  <portType name="WebServiceSoapPort">
+    <operation name="logon">
+      <input message="typens:logonrequest" />
+      <output message="typens:logonresponsetype" />
+    </operation>
+    <operation name="logoff">
+      <input message="typens:logoffrequest" />
+      <output message="typens:logoffresponsetype" />
+    </operation>
+    <operation name="next">
+      <documentation>Query the crm database for a recordset based on a SQL Where clause</documentation>
+      <input message="typens:nextrequest" />
+      <output message="typens:nextresponse" />
+    </operation>
+    <operation name="nextqueryrecord">
+      <documentation>Query the crm database for a recordset based on a SQL Where clause</documentation>
+      <input message="typens:nextqueryrecordrequest" />
+      <output message="typens:nextqueryrecordresponse" />
+    </operation>
+    <operation name="query">
+      <documentation>Query the crm database for a recordset based on a SQL Where clause</documentation>
+      <input message="typens:queryrequest" />
+      <output message="typens:queryresponse" />
+    </operation>
+    <operation name="queryentity">
+      <documentation>Query the crm database for a specific record on a specific table - i.e. company 75</documentation>
+      <input message="typens:queryentityrequest" />
+      <output message="typens:queryentityresponse" />
+    </operation>
+    <operation name="queryid">
+      <documentation>Returns a set of id's based on a token date time, used for synching records</documentation>
+      <input message="typens:queryidrequest" />
+      <output message="typens:queryidresponse" />
+    </operation>
+    <operation name="queryidnodate">
+      <documentation>As above but without the token, simply returns a list of AIS ids, this is to facilitate AIS integration</documentation>
+      <input message="typens:queryidnodaterequest" />
+      <output message="typens:queryidnodateresponse" />
+    </operation>
+    <operation name="queryrecord">
+      <documentation>Specify what fields are to be selected, a where clause and order by, reurns a list of CRMRecord objects</documentation>
+      <input message="typens:queryrecordrequest" />
+      <output message="typens:queryrecordresponse" />
+    </operation>
+    <operation name="add">
+      <documentation>Save a strongly typed object into a crm database record i.e. company</documentation>
+      <input message="typens:addrequest" />
+      <output message="typens:addresponse" />
+    </operation>
+    <operation name="addrecord">
+      <documentation>Save an object into a crm database record using the CRMRecord type</documentation>
+      <input message="typens:addrecordrequest" />
+      <output message="typens:addrecordresponse" />
+    </operation>
+    <operation name="updaterecord">
+      <documentation>Update an object in crm using a field record list within a CRMRecord type</documentation>
+      <input message="typens:updaterecordrequest" />
+      <output message="typens:updaterecordresponse" />
+    </operation>
+    <operation name="update">
+      <documentation>update a crm database record</documentation>
+      <input message="typens:updaterequest" />
+      <output message="typens:updateresponse" />
+    </operation>
+    <operation name="delete">
+      <documentation>Delete an object from the crm database</documentation>
+      <input message="typens:deleterequest" />
+      <output message="typens:deleteresponse" />
+    </operation>
+    <operation name="addresource">
+      <documentation>add an User as a resource, this user will be disabled and must still be activated within CRM</documentation>
+      <input message="typens:addresourcerequest" />
+      <output message="typens:addresourceresponse" />
+    </operation>
+    <operation name="altercolumnwidth">
+      <documentation>Change the width of a column in the crm database</documentation>
+      <input message="typens:columnwidthrequest" />
+      <output message="typens:columnwidthresponse" />
+    </operation>
+    <operation name="getmetadata">
+      <documentation>get a meta data description for a given table</documentation>
+      <input message="typens:getmetadatarequest" />
+      <output message="typens:getmetadataresponse" />
+    </operation>
+    <operation name="getallmetadata">
+      <documentation>get a meta data description for all tables</documentation>
+      <input message="typens:getallmetadatarequest" />
+      <output message="typens:getallmetadataresponse" />
+    </operation>
+    <operation name="getdropdownvalues">
+      <documentation>Lists the various valid values for a given dropdown field.</documentation>
+      <input message="typens:getdropdownvaluesrequest" />
+      <output message="typens:getdropdownvaluesresponse" />
+    </operation>
+    <operation name="getversionstring">
+      <documentation>Will return the Version info for the CRM install publishing this web service.</documentation>
+      <input message="typens:getversionstringrequest" />
+      <output message="typens:getversionstringresponse" />
+    </operation>
+  </portType>
+  <binding name="WebServiceSoapBinding" type="typens:WebServiceSoapPort">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <operation name="logon">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" parts="parameters" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="logoff">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:header message="typens:Header" part="SessionHeader" use="literal" />
+        <soap:body use="literal" parts="parameters" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="next">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:header message="typens:Header" part="SessionHeader" use="literal" />
+        <soap:body use="literal" parts="parameters" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="nextqueryrecord">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:header message="typens:Header" part="SessionHeader" use="literal" />
+        <soap:body use="literal" parts="parameters" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="query">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:header message="typens:Header" part="SessionHeader" use="literal" />
+        <soap:body use="literal" parts="parameters" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="queryentity">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:header message="typens:Header" part="SessionHeader" use="literal" />
+        <soap:body use="literal" parts="parameters" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="queryrecord">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:header message="typens:Header" part="SessionHeader" use="literal" />
+        <soap:body use="literal" parts="parameters" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="queryidnodate">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:header message="typens:Header" part="SessionHeader" use="literal" />
+        <soap:body use="literal" parts="parameters" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="queryid">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:header message="typens:Header" part="SessionHeader" use="literal" />
+        <soap:body use="literal" parts="parameters" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="add">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:header message="typens:Header" part="SessionHeader" use="literal" />
+        <soap:body use="literal" parts="parameters" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="addrecord">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:header message="typens:Header" part="SessionHeader" use="literal" />
+        <soap:body use="literal" parts="parameters" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="updaterecord">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:header message="typens:Header" part="SessionHeader" use="literal" />
+        <soap:body use="literal" parts="parameters" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="update">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:header message="typens:Header" part="SessionHeader" use="literal" />
+        <soap:body use="literal" parts="parameters" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="delete">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:header message="typens:Header" part="SessionHeader" use="literal" />
+        <soap:body use="literal" parts="parameters" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="addresource">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:header message="typens:Header" part="SessionHeader" use="literal" />
+        <soap:body use="literal" parts="parameters" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="altercolumnwidth">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:header message="typens:Header" part="SessionHeader" use="literal" />
+        <soap:body use="literal" parts="parameters" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="getmetadata">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:header message="typens:Header" part="SessionHeader" use="literal" />
+        <soap:body use="literal" parts="parameters" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="getallmetadata">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:header message="typens:Header" part="SessionHeader" use="literal" />
+        <soap:body use="literal" parts="parameters" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="getdropdownvalues">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:header message="typens:Header" part="SessionHeader" use="literal" />
+        <soap:body use="literal" parts="parameters" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="getversionstring">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:header message="typens:Header" part="SessionHeader" use="literal" />
+        <soap:body use="literal" parts="parameters" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+  </binding>
+  <service name="WebService">
+    <port name="WebServiceSoapPort" binding="typens:WebServiceSoapBinding">
+      <soap:address location="http://192.168.1.38/crmdbc/eware.dll/WebServices/SOAP" />
+    </port>
+  </service>
+</definitions>

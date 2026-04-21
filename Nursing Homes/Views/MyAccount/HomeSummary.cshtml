@@ -1,0 +1,63 @@
+﻿@*VS*@
+@model Nursing_Homes.Models.RegisterMember
+
+@{
+    ViewBag.Title = "HomeSummary";
+}
+<script src="~/Scripts/ClientFunctions.js"></script>
+<script src="~/Scripts/jquery-1.11.1.js"></script>
+<script src="~/Scripts/jquery-ui.min.js"></script>
+<link href="~/Scripts/jquery-ui.min.css" rel="stylesheet" />
+<script src="~/bootstrap/js/bootstrap.min.js"></script>
+<link href="~/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/Site.css" rel="stylesheet" />
+
+<link href='https://fonts.googleapis.com/css?family=Source Sans Pro' rel='stylesheet'>
+
+<style>
+    body {
+        font-family: 'Source Sans Pro';
+        font-size: 22px;
+    }
+</style>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        SetValidateField();
+    })
+</script>
+<div class="container">
+
+
+
+    <div class="clearfix"></div>
+
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="inv" id="divCompanyDetails">
+            @Html.Action("HomeSummaryDetails")
+        </div>
+
+        if (Session["GroupCompany"] == null)
+        {
+            <div class="inv" id="divNusringHomeDetails">
+                @Html.Action("NursingHomeSummary")
+            </div>
+        }
+
+        <div style="margin-top: 5px"></div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <input type="submit" class="btn btn-success" name="actionType" value="Update" onclick="return ValidateNursingHome();" />
+                @Html.ActionLink("Cancel", "Dashboard", "Dashboard", new { companyid = @Session["Companyid"], personid = @Session["personid"] }, new { @class = "btn btn-success" })
+            </div>
+        </div>
+        <div style="margin-top: 5px"></div>
+    }
+
+</div>
+

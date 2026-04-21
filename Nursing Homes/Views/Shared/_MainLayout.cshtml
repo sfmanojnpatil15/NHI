@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title - Nursing Home</title>
+    <link href="~/Images/cropped-favicon.png" rel="shortcut icon" type="image/x-icon" />
+    <meta name="viewport" content="width=device-width" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    @*
+        <link href="~/Content/Site.css" rel="stylesheet" />*@
+</head>
+<body>
+    <header>
+
+        <div class="col-md-12 col-sm-12">
+            <section id="login">
+                @Html.Partial("_LoginPartial")
+            </section>
+        </div>
+
+    </header>
+    <div id="body">
+        @RenderSection("featured", required: false)
+        <section class="">
+            @RenderBody()
+        </section>
+    </div>
+    <footer>
+        <div class="container">
+            @*<div class="text-center footer">
+                    Developed By <a href="http://www.greytrix.com">Greytrix India pvt Ltd.</a>
+                    Designed By <a href="mailto:crm@greytrix.com">CRM Services</a>
+                </div>*@
+        </div>
+    </footer>
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

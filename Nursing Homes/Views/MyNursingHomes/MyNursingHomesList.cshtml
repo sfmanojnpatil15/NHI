@@ -1,0 +1,78 @@
+﻿@*VS*@
+@model IEnumerable<Nursing_Homes.Models.RegisterMember>
+@using GridMvc.Html
+
+@{
+    ViewBag.Title = "MyNursingHomesList";
+}
+
+<head>
+    <script src="~/Scripts/jquery-1.11.1.js"></script>
+    <script src="~/Scripts/jquery-ui.min.js"></script>
+    <link href="~/Scripts/jquery-ui.min.css" rel="stylesheet" />
+    <script src="~/bootstrap/js/bootstrap.min.js"></script>
+    <link href="~/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/Site.css" rel="stylesheet" />
+    <link href='https://fonts.googleapis.com/css?family=Source Sans Pro' rel='stylesheet'>
+
+
+</head>
+
+
+<body>
+    <div class="container">
+
+
+        <div class="clearfix"></div>
+
+        @if (@Session["AllowPayments"] == "y")
+        {
+           @* if (@Session["Status"] != null)
+            {
+                <div class='alert alert-warning'><strong>Warning! </strong>@Session["Status"]<a href="../MyPayments/Create?companyid=@Session["companyid"]&personid=@Session["personid"]" class="btn btn-success">Join Now</a></div>
+            }*@
+        }
+        @if (@Session["ButtonStatus"] == "Y")
+        {
+            <div class="row">
+                <div class="col-md-12">
+                    <a href="../MyNursingHomes/Create?companyid=@ViewBag.GroupCompanyID" class="btn btn-success">Add Nursing Home</a>
+                </div>
+            </div>
+        }
+
+
+        <div class="clearfix"></div>
+
+        <fieldset>
+            <legend class="Text2" style="margin-left:5px;padding-bottom: 12px; padding-left: 0px;font-size: x-large;">All Nursing Homes List</legend>
+
+            <div style="margin-top: 5px"></div>
+
+            <div class="test">
+                <div>
+
+                    <div class="panel" style="border-color: #3d043d;border-radius: 24px;border-width: unset;">
+
+                        <div class="panel-body">
+
+
+                            @Html.Grid(Model).Columns(columns =>
+                    {
+                        columns.Add(c => c.CompanyName).Titled("Nursing Home Name").Filterable(true);
+                        columns.Add()
+       .Encoded(false)
+       .Sanitized(false)
+       .SetWidth(20)
+       .RenderValueAs(c => Html.ActionLink("Details", "NursingHomeSummary", new { companyid = c.CompanyID })).Titled("Details");
+
+                    }).WithPaging(10).Sortable(true)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </fieldset>
+
+    </div>
+</body>

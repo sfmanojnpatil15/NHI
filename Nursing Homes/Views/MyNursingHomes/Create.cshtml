@@ -1,0 +1,81 @@
+﻿@*VS*@
+@model Nursing_Homes.Models.RegisterMember
+
+@{
+    ViewBag.Title = "Organisation Sign-Up";
+
+}
+
+<script src="~/Scripts/jquery-1.11.1.js"></script>
+<script src="~/Scripts/jquery-ui.min.js"></script>
+<link href="~/Scripts/jquery-ui.min.css" rel="stylesheet" />
+<script src="~/bootstrap/js/bootstrap.min.js"></script>
+<link href="~/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+<script src="~/Scripts/ClientFunctions.js"></script>
+<link href="~/Content/Site.css" rel="stylesheet" />
+<link href='https://fonts.googleapis.com/css?family=Source Sans Pro' rel='stylesheet'>
+<script type="text/javascript">
+    $(document).ready(function () {
+        SetValidateField();
+
+        //PIBHO - Fix Multiple Click - 24Nov2017 -B
+
+        $("#btnCreate").click(function () {
+            $(this).attr("disabled", "true");
+            var lReturn = ValidateNursingHome();
+
+            if (!lReturn)
+                $(this).removeAttr("disabled");
+            else
+                $("form").submit();
+
+            return lReturn;
+
+        });
+        //PIBHO - Fix Multiple Click - 24Nov2017 -E
+    })
+
+
+
+</script>
+
+<div class="container">
+
+
+
+    <div class="clearfix"></div>
+    <div style="margin-top: 5px"></div>
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div style="margin-top: 10px"></div>
+        @*<div class="panel" style="border-color: #3d043d;border-radius: 24px;border-width: unset;">
+
+            <div class="panel-body">*@
+
+        @*<div class="inv" id="divNusringHomeDetails">*@
+
+        @*@Html.Action("NursingHomeDetails")*@
+        @*@ViewData["Test"]*@
+        @Html.Action("NursingHomeDetails", "RegisterMember", new { GroupCompanyID = ViewBag.GroupCompanyID })
+        @*</div>*@
+        <div class="inv" id="divCompanyDetails">
+            @Html.Action("NursingHomeDetails", "RegisterMember", new { GroupCompanyID = ViewBag.GroupCompanyID })
+        </div>
+        <div style="margin-top: 5px"></div>
+
+        <div class="row">
+            <div class="col-md-12">
+                @*<input type="submit" class="btn btn-success" value="Create" onclick="return ValidateNursingHome();" />*@
+                <input type="submit" id="btnCreate" class="btn btn-success" value="Create" style="width: auto;" />
+                @Html.ActionLink("Cancel", "Dashboard", "Dashboard", new { companyid = @Session["Companyid"], personid = @Session["personid"] }, new { @class = "btn btn-success" })
+            </div>
+        </div>
+        <div style="margin-top: 5px"></div>
+        @*</div>
+            </div>*@
+    }
+
+</div>
+
+

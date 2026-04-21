@@ -1,0 +1,227 @@
+﻿@*VS*@
+@model Nursing_Homes.Models.People
+
+
+@{
+    ViewBag.Title = "Portal Access";
+}
+
+<script src="~/Scripts/jquery-1.11.1.js"></script>
+<script src="~/Scripts/jquery-ui.min.js"></script>
+<link href="~/Scripts/jquery-ui.min.css" rel="stylesheet" />
+<script src="~/bootstrap/js/bootstrap.min.js"></script>
+<link href="~/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/Site.css" rel="stylesheet" />
+<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js"></script>
+<script type="text/javascript">
+
+        //$("#btnsubmit").click(function () {
+        //    var selectedText = $("#ddlFruits").find("option:selected").text();
+        //    var selectedValue = $("#ddlFruits").val();
+        //    alert("Selected Text: " + selectedText + " Value: " + selectedValue);
+
+        //    var url = "../MyPeople/Search";
+        //    $.ajax({
+        //        type: "POST",
+        //        url: url,
+        //        data: { 'strWhereClause': selectedValue },
+        //        dataType: "text"
+
+        //        //success: successFunc,
+        //    });
+        //    window.location = '../MyPeople/EnablePortalAcess?personid=' + PersId
+        //});
+</script>
+
+
+
+<div class="container">
+
+    <div class="clearfix"></div>
+    <fieldset>
+        <legend class="Text2" style="margin-left:5px;padding-bottom: 12px; padding-left: 0px;font-size: x-large;">Enable Portal Access</legend>
+
+        <div class="panel" style="border-color: #3d043d;border-radius: 24px;border-width: unset;">
+
+            @if (@ViewBag.InValidPassword != null)
+            {
+                <div class='alert alert-warning'><strong>Error: </strong>@ViewBag.InValidPassword </div>
+            }
+
+            <div class="panel-body">
+
+                <br />
+                <h2>Person Details</h2>
+
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true)
+
+                    <fieldset>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.UserName)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.UserName, new { @class = "form-control", @readonly = true })
+                                @Html.HiddenFor(model => model.CompanyID)
+                                @Html.HiddenFor(model => model.Email)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Password)
+                            </div>
+                            <div class="col-md-3">
+                                @*@Html.TextBoxFor(model => model.Password, new { @class = "form-control" })*@
+                                @*@Html.PasswordFor(model => model.Password, new { @class = "form-control" })*@
+                                <input type="Password" name="Password" id="password" value=@Model.Password />
+                            </div>
+                        </div>
+
+                        @* VS*@
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.IsEnabled)
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-control" name="IsEnabled" id="IsEnabled">
+                                    <option value="">Select</option>
+                                    @foreach (var item in new Nursing_Homes.Controllers.MyPeopleController().GetStatusList())
+                                    {
+                                        if (@ViewBag.IsEnabled == @item.Key || @ViewBag.IsEnabled == @item.Value)
+                                        {
+                                            <option selected value="@item.Key">@item.Value</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@item.Key">@item.Value</option>
+                                        }
+                                    }
+
+                                </select>
+
+                                @Html.ValidationMessageFor(model => model.IsEnabled)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Status)
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-control" name="Status" id="Status">
+                                    <option value="">Select</option>
+                                    @foreach (var item in new Nursing_Homes.Controllers.MyPeopleController().GetActiveInactive())
+                                    {
+                                        if (@ViewBag.Status == @item.Key || @ViewBag.Status == @item.Value)
+                                        {
+                                            <option selected value="@item.Key">@item.Value</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@item.Key">@item.Value</option>
+                                        }
+                                    }
+
+                                </select>
+
+                                @Html.ValidationMessageFor(model => model.Status)
+                            </div>
+                        </div>
+                        @* VS*@
+                        @*S:RK:Security Policy Menus*@
+                        <br>
+                        <h2>Security Access</h2>
+                        <div style="margin-top: 10px"></div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model._Menu_GroupDetails)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("_Menu_GroupDetails", @Model._Menu_GroupDetails)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model._Menu_MyNursingHome)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("_Menu_MyNursingHome", @Model._Menu_MyNursingHome)
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model._Menu_MyPeopleAdmin)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("_Menu_MyPeopleAdmin", @Model._Menu_MyPeopleAdmin)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model._Menu_MyVetting)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("_Menu_MyVetting", @Model._Menu_MyVetting)
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model._Menu_MyPayments)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("_Menu_MyPayments", @Model._Menu_MyPayments)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model._Menu_CanDownloadVettingDisclosure)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("_Menu_CanDownloadVettingDisclosure", @Model._Menu_CanDownloadVettingDisclosure)
+                            </div>
+
+                        </div>
+
+                        @*<div class="row">
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model._Menu_Recruitment)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.CheckBox("_Menu_Recruitment", @Model._Menu_Recruitment)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model._Menu_Events)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.CheckBox("_Menu_Events", @Model._Menu_Events)
+                                </div>
+                            </div>*@
+
+                        <div class="row">
+                            @*<div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model._Menu_MyTraining)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.CheckBox("_Menu_MyTraining", @Model._Menu_MyTraining)
+                                </div>
+
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model._Menu_MyQueries)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.CheckBox("_Menu_MyQueries", @Model._Menu_MyQueries)
+                                </div>*@
+                        </div>
+                        <div style="margin-top: 10px"></div>
+                        @*E:RK:Security Policy Menus*@
+                    </fieldset>
+
+                    <div>
+                        <input type="submit" class="btn btn-success" name="actionType" value="Update" />
+                        @Html.ActionLink("Back to List", "Details", new { companyid = @Session["companyid"], personid = @Session["personid"] }, new { @class = "btn btn-success" })
+                    </div>
+                }
+
+
+
+            </div>
+        </div>
+    </fieldset>
+
+</div>

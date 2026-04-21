@@ -1,0 +1,484 @@
+﻿@model Nursing_Homes.Models.People
+
+@{
+    ViewBag.Title = "New Person";
+}
+
+
+<script src="~/Scripts/jquery-1.11.1.js"></script>
+<script src="~/Scripts/jquery-ui.min.js"></script>
+<link href="~/Scripts/jquery-ui.min.css" rel="stylesheet" />
+<script src="~/bootstrap/js/bootstrap.min.js"></script>
+<link href="~/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/Site.css" rel="stylesheet" />
+<script src="~/Scripts/ClientFunctions.js"></script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        //PIBHO - Fix Multiple Click - 24Nov2017 -B
+
+        $("#btnCreate").click(function () {
+            $(this).attr("disabled", "true");
+            $("form#PeopleForm").submit();
+        });
+        //$(document).on('submit', 'form', function () {
+        //    var buttons = $(this).find('[type="submit"]');
+        //    if ($(this).valid()) {
+        //        buttons.each(function (btn) {
+        //            $(buttons[btn]).prop('disabled', true);
+        //        });
+        //    } else {
+        //        buttons.each(function (btn) {
+        //            $(buttons[btn]).prop('disabled', false);
+        //        });
+        //    }
+        //});
+        //PIBHO - Fix Multiple Click - 24Nov2017 -E
+
+    });
+</script>
+
+<div class="container">
+
+    <div class="clearfix"></div>
+    @*PIBHO:S:20170228 COMMENT TWO FILEDS - Funding/NTPF AND Business*@
+    @*<fieldset>
+            <legend class="legend">Person Details</legend>
+
+            <div class="panel">
+
+                <div class="panel-body">
+
+                    <br />
+                    <h2>Person Details:</h2>
+
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true)
+
+                        <fieldset>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.PersonFirstName)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.TextBoxFor(model => model.PersonFirstName, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.PersonFirstName)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.PersonLasttName)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.TextBoxFor(model => model.PersonLasttName, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.PersonLasttName)
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 5px"></div>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.Title)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.Role)
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-control" name="Role" id="Role">
+                                        <option value="">Select Role</option>
+                                        @foreach (var item in new Nursing_Homes.Controllers.RegisterMemberController().GetOptions("pers_role"))
+                                        {
+                                            <option value="@item.Key">@item.Value</option>
+                                        }
+                                    </select>
+                                    @Html.ValidationMessageFor(model => model.Role)
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 5px"></div>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.Phone)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.TextBoxFor(model => model.Phone, new { @class = "form-control", @onkeypress = "return isNumberKey(event)" })
+                                    @Html.ValidationMessageFor(model => model.Phone)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.Email)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.TextBoxFor(model => model.Email, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.Email)
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 5px"></div>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.Regulation)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.CheckBox("Regulation", @Model.Regulation)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.Funding)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.CheckBox("Funding", @Model.Funding)
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 5px"></div>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.Financial)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.CheckBox("Financial", @Model.Financial)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.Representation)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.CheckBox("Funding", @Model.Representation)
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 5px"></div>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.Training)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.CheckBox("Training", @Model.Training)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.Recruitment)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.CheckBox("Recruitment", @Model.Recruitment)
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 5px"></div>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.Gardavetting)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.CheckBox("Gardavetting", @Model.Gardavetting)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.Clinical)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.CheckBox("Clinical", @Model.Clinical)
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 5px"></div>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.Marketing)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.CheckBox("Marketing", @Model.Marketing)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.hr)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.CheckBox("hr", @Model.hr)
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 5px"></div>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.Business)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.CheckBox("Business", @Model.Business)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.Procurement)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.CheckBox("Procurement", @Model.Procurement)
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 5px"></div>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.Accounts)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.CheckBox("Accounts", @Model.Accounts)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.NHImeetings)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.CheckBox("NHImeetings", @Model.NHImeetings)
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 5px"></div>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.NHIevents)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.CheckBox("NHIevents", @Model.NHIevents)
+                                </div>
+                                <div class="col-md-3">
+
+                                </div>
+                                <div class="col-md-3">
+
+                                </div>
+                            </div>
+
+                        </fieldset>
+
+                        <div>
+                            <input type="submit" class="btn btn-success" name="actionType" value="Create" />
+                            @Html.ActionLink("Back to List", "Details", new { companyid = @Session["companyid"], personid = @Session["personid"] }, new { @class = "btn btn-success" })
+                        </div>
+                    }
+
+
+
+                </div>
+            </div>
+        </fieldset>*@
+
+    <fieldset>
+        <legend class="legend">Person Details</legend>
+
+        <div class="panel">
+
+            <div class="panel-body">
+
+                <br />
+                <h2>Person Details:</h2>
+
+                @using (Html.BeginForm(null, null, new { Companyid = Session["companyid"], PersonId = Session["personid"] }, FormMethod.Post, new { id = "PeopleForm" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true)
+
+                    <fieldset>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.PersonFirstName)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.PersonFirstName, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.PersonFirstName)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.PersonLasttName)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.PersonLasttName, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.PersonLasttName)
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 5px"></div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Title)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Role)
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-control" name="Role" id="Role">
+                                    <option value="">Select Role</option>
+                                    @foreach (var item in new Nursing_Homes.Controllers.RegisterMemberController().GetOptions("pers_role"))
+                                    {
+                                        <option value="@item.Key">@item.Value</option>
+                                    }
+                                </select>
+                                @Html.ValidationMessageFor(model => model.Role)
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 5px"></div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Phone)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.Phone, new { @class = "form-control", @onkeypress = "return isNumberKey(event)" })
+                                @Html.ValidationMessageFor(model => model.Phone)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Email)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.Email, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Email)
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 5px"></div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Regulation)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("Regulation", @Model.Regulation)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Financial)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("Financial", @Model.Financial)
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 5px"></div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Training)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("Training", @Model.Training)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Representation)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("Representation", @Model.Representation)
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 5px"></div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Gardavetting)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("Gardavetting", @Model.Gardavetting)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Recruitment)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("Recruitment", @Model.Recruitment)
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 5px"></div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Marketing)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("Marketing", @Model.Marketing)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Clinical)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("Clinical", @Model.Clinical)
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 5px"></div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Accounts)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("Accounts", @Model.Accounts)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.hr)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("hr", @Model.hr)
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 5px"></div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.NHIevents)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("NHIevents", @Model.NHIevents)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.NHImeetings)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("NHImeetings", @Model.NHImeetings)
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 5px"></div>
+
+
+                        <div style="margin-top: 5px"></div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+
+                            </div>
+                            <div class="col-md-3">
+
+                            </div>
+                            <div class="col-md-3">
+
+                            </div>
+                            <div class="col-md-3">
+
+                            </div>
+                        </div>
+
+                    </fieldset>
+
+                    <div>
+                        @*<input type="submit" class="btn btn-success" name="actionType" value="Create" />*@
+                        <input type="submit" class="btn btn-success" id="btnCreate" name="actionType" value="Create" />
+                        @Html.ActionLink("Back to List", "Details", new { companyid = @Session["companyid"], personid = @Session["personid"] }, new { @class = "btn btn-success" })
+                    </div>
+                }
+
+            </div>
+        </div>
+    </fieldset>
+    @*PIBHO:E:20170228 COMMENT TWO FILEDS - Funding/NTPF AND Business*@
+</div>

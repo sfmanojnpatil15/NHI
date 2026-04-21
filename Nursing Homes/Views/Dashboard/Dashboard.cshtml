@@ -1,0 +1,372 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+}
+
+
+<!DOCTYPE html>
+
+<html>
+<head>
+
+    <title>Dashboard</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="~/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="~/bootstrap/js/jquery.min.js"></script>
+    <script src="~/bootstrap/js/bootstrap.min.js"></script>
+    <link href="~/Content/Site.css" rel="stylesheet" />
+    <link href='https://fonts.googleapis.com/css?family=Source Sans Pro' rel='stylesheet'>
+
+    <style>
+        body {
+            font-family: 'Source Sans Pro';
+            font-size: 22px;
+        }
+        .container{
+            width:900px;
+        }
+    </style>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            //Fade out payment message
+            //$("#UpdtStatus").fadeToggle(2000);
+            $("#UpdtStatus").delay(2000).fadeOut("fast");
+        });
+    </script>
+
+    @*<style>
+            .dashboard-icon a {
+                text-decoration: none;
+                text-align: left;
+                margin-left: -62px;
+                font-size: 22px;
+            }
+
+
+            .dashboard-icon .glyphicon {
+                display: contents;
+                font-size: 2.1em;
+                padding: 10px 0px;
+                color: #3d043d;
+            }
+        </style>*@
+</head>
+<body>
+    <div class="container">
+
+        @*<div class="logo col-sm-12 text-center col-md-12 ">
+                <img alt="" src="~/Images/logo.png" />
+            </div>*@
+        <div class="row">
+            <div class="col-sm-12" style="width: 100%">
+                <div style="margin-top: 10px"></div>
+
+                <legend class="Text2" style="margin-left:5px;padding-bottom: 12px; padding-left: 0px;font-size: x-large;">Dashboard</legend>
+                @*<div class="clearfix"></div>*@
+
+                @*@if (@Session["Status"] != null)
+                    {
+                        <div class='alert alert-warning'><strong>Warning! </strong>@Session["Status"]            <a href="../MyPayments/Create?companyid=@Session["companyid"]&personid=@Session["personid"]" class="btn btn-success">Join Now</a></div>
+                    }*@
+
+                @if (@TempData["UpdtStatus"] != null)
+                {
+                    <div class='alert alert-success' id="UpdtStatus"><strong>Success! </strong>@Html.Raw(@TempData["UpdtStatus"]) </div>
+                }
+
+                @if (@Session["AllowPayments"] == "y")
+                {
+                    if (@Session["Status"] != null && @Session["Menu_MyPayments"].ToString() != "N")
+                    {
+                        @*<div class='alert alert-warning'><strong>Warning! </strong>@Session["Status"]<a href="../MyPayments/Create?companyid=@Session["companyid"]&personid=@Session["personid"]" class="btn btn-success">Join Now</a></div>*@
+                    }
+                }
+
+
+
+                @*<fieldset>*@
+
+                @*<legend>Dashboard</legend>*@
+
+                <div class="row">
+                    <div class="col-sm-12">
+
+
+                        @if (@Session["GroupCompany"] != null)
+                        {@*DB Added
+                            if (@Session["Menu_GroupdDetails"].ToString() != "N")
+                            {
+                                <a href="@Url.Action("HomeSummary", "MyAccount", new { companyid = @Session["Companyid"], personid = @Session["personid"] })" style="display:block" data-toggle="tooltip" title="Click here to edit your Nursing Home details">
+                                    <div class="col-md-3 dashboard-icon col-sm-3">
+                                        <table style="width:100%">
+                                            <tr>
+                                                <td class="DashboardLeftText"><span class="glyphicon glyphicon-home"></span></td>
+                                                <td class="DashboardText">
+                                                    @Html.ActionLink("Group Details", "HomeSummary", "MyAccount", new { companyid = @Session["Companyid"], personid = @Session["personid"] }, new { style = "display: contents" })
+                                                </td>
+                                                <td class="DashboardRightText"><span class="glyphicon glyphicon-play-circle"></span></td>
+                                            </tr>
+
+                                        </table>
+                                    </div>
+                                    @*<div class="col-md-3 dashboard-icon col-sm-3">
+                                            <span class="glyphicon glyphicon-home"></span>
+                                            @Html.ActionLink("Group Details", "HomeSummary", "MyAccount", new { companyid = @Session["Companyid"], personid = @Session["personid"] }, new { style = "display:block" })
+                                            <span class="glyphicon glyphicon-play-circle"></span>
+                                        </div>
+                                </a>
+                            }
+							
+
+
+                            if (@Session["Menu_MyNursingHome"].ToString() != "N")
+                            {
+                                <a href="@Url.Action("MyNursingHomesList", "MyNursingHomes", new { companyid = @Session["Companyid"], personid = @Session["personid"] })" style="display:block" data-toggle="tooltip" title="Click here to edit your Nursing Home details">
+                                    <div class="col-md-3 dashboard-icon col-sm-3">
+                                        <table style="width:100%">
+                                            <tr>
+                                                <td class="DashboardLeftText"><span class="glyphicon glyphicon-home"></span></td>
+                                                <td class="DashboardText">
+                                                    @Html.ActionLink("My Nursing Homes", "MyNursingHomesList", "MyNursingHomes", new { companyid = @Session["Companyid"], personid = @Session["personid"] }, new { style = "display: contents" })
+                                                </td>
+                                                <td class="DashboardRightText"><span class="glyphicon glyphicon-play-circle"></span></td>
+                                            </tr>
+
+                                        </table>
+                                    </div>
+                                    @*<div class="col-md-3 dashboard-icon col-sm-3">
+                                            <span class="glyphicon glyphicon-home"></span>
+                                            @Html.ActionLink("My Nursing Homes", "MyNursingHomesList", "MyNursingHomes", new { companyid = @Session["Companyid"], personid = @Session["personid"] }, new { style = "display:block" })
+                                            <span class="glyphicon glyphicon-play-circle"></span>
+                                        </div>
+                                </a>
+                            }
+                        }
+                        else
+                        {
+
+                            if (@Session["Menu_MyNursingHome"].ToString() != "N")
+                            {
+                                if (@Session["GroupName"] != "" && @Session["NursingHomeName"] != "")
+                                {
+
+                                    <a href="@Url.Action("NursingHomeSummary", "MyNursingHomes", new { companyid = @Session["Companyid"], personid = @Session["personid"] })" data-toggle="tooltip" title="Click here to edit your Nursing Home details" style="display:block">
+                                        <div class="col-md-3 dashboard-icon col-sm-3">
+                                            <table style="width:100%">
+                                                <tr>
+                                                    <td class="DashboardLeftText"><span class="glyphicon glyphicon-home"></span></td>
+                                                    <td class="DashboardText">@Html.ActionLink("My Nursing Home", "NursingHomeSummary", "MyNursingHomes", new { companyid = @Session["Companyid"], personid = @Session["personid"] }, new { style = "display: contents" })</td>
+                                                    <td class="DashboardRightText"><span class="glyphicon glyphicon-play-circle"></span></td>
+                                                </tr>
+
+                                            </table>
+                                        </div>
+                                    </a>
+                                }
+                                else
+                                {
+
+                                    <a href="@Url.Action("HomeSummary", "MyAccount", new { companyid = @Session["Companyid"], personid = @Session["personid"] })" data-toggle="tooltip" title="Click here to edit your Nursing Home details" style="display:block">
+                                        <div class="col-md-3 dashboard-icon col-sm-3">
+                                            <table style="width:100%">
+                                                <tr>
+                                                    <td class="DashboardLeftText">
+                                                        <span class="glyphicon glyphicon-home"></span>
+                                                    </td>
+                                                    <td class="DashboardText">
+                                                        @Html.ActionLink("My Nursing Home", "HomeSummary", "MyAccount", new { companyid = @Session["Companyid"], personid = @Session["personid"] }, new { style = "display: contents" })
+                                                    </td>
+                                                    <td class="DashboardRightText">
+                                                        <span class="glyphicon glyphicon-play-circle"></span>
+                                                    </td>
+                                                </tr>
+
+                                            </table>
+
+                                        </div>
+                                    </a>
+                                }
+                            }DB Added*@
+                        }
+
+
+                        @if (@Session["Menu_MyPeopleAdmin"].ToString() != "N")
+                        {
+
+                            <a href="@Url.Action("Details", "MyPeople", new { companyid = @Session["Companyid"], personid = @Session["personid"] })" title="Edit" style="display:block">
+                                <div class="col-md-3 dashboard-icon col-sm-3">
+                                    <table style="width:100%">
+                                        <tr>
+                                            <td class="DashboardLeftText">
+                                                <span class="glyphicon glyphicon-user"></span>
+                                            </td>
+                                            <td class="DashboardText">
+                                                @Html.ActionLink("My People Admin", "Details", "MyPeople", new { companyid = @Session["Companyid"], personid = @Session["personid"] }, new { style = "display: contents" })
+                                            </td>
+                                            <td class="DashboardRightText">
+                                                <span class="glyphicon glyphicon-play-circle"></span>
+                                            </td>
+                                        </tr>
+
+                                    </table>
+
+
+
+
+                                </div>
+                            </a>
+                        }
+
+
+                        @if (@Session["Menu_MyVetting"].ToString() != "N")
+                        {
+                            <a href="@Url.Action("Details", "MyVetting", new { companyid = @Session["Companyid"], personid = @Session["personid"] })" title="Edit" style="display:block">
+                                <div class="col-md-3 dashboard-icon col-sm-3">
+                                    <table style="width:100%">
+                                        <tr>
+                                            <td class="DashboardLeftText">
+                                                <span class="glyphicon glyphicon-send"></span>
+                                            </td>
+                                            <td class="DashboardText">
+                                                @Html.ActionLink("My Vetting", "Details", "MyVetting", new { companyid = @Session["Companyid"], personid = @Session["personid"] }, new { style = "display: contents" })
+                                            </td>
+                                            <td class="DashboardRightText">
+                                                <span class="glyphicon glyphicon-play-circle"></span>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </a>
+                        }
+
+                        @if (@Session["GroupCompany"] == null)
+                        {
+                            @*<a href="@Url.Action("Details", "MyVetting", new { companyid = @Session["Companyid"], personid = @Session["personid"] })" title="Edit" style="display:block">
+                                    <div class="col-md-3 dashboard-icon col-sm-3">
+                                        <span class="glyphicon glyphicon-send"></span>
+                                        @Html.ActionLink("My Vetting", "Details", "MyVetting", new { companyid = @Session["Companyid"], personid = @Session["personid"] }, new { style = "display:block" })
+                                    </div>
+                                </a>*@
+
+
+                           @* if (@Session["Menu_MyVetting"].ToString() != "N")
+                            {
+                                <a href="@Url.Action("Details", "MyTraining", new { companyid = @Session["Companyid"], personid = @Session["personid"] })" title="Edit" style="display:block">
+                                    <div class="col-md-3  dashboard-icon col-sm-3">
+                                        <table style="width:100%">
+                                            <tr>
+                                                <td class="DashboardLeftText">
+                                                    <span class="glyphicon glyphicon-book"></span>
+                                                </td>
+                                                <td class="DashboardText">
+                                                    @Html.ActionLink("My Training", "Details", "MyTraining", new { companyid = @Session["Companyid"], personid = @Session["personid"] }, new { style = "display: contents" })
+                                                </td>
+                                                <td class="DashboardRightText">
+                                                    <span class="glyphicon glyphicon-play-circle"></span>
+                                                </td>
+                                            </tr>
+
+                                        </table>
+
+
+
+
+                                    </div>
+                                </a>
+                            }*@
+
+
+                            if (@Session["Menu_Events"].ToString() != "N")
+                            {
+                                <a href="@Url.Action("Details", "MyEvents", new { companyid = @Session["Companyid"], personid = @Session["personid"] })" title="Edit" style="display:block">
+                                    <div class="col-md-3  dashboard-icon col-sm-3">
+                                        <table style="width:100%">
+                                            <tr>
+                                                <td class="DashboardLeftText">
+                                                    <span class="glyphicon glyphicon-calendar"></span>
+                                                </td>
+                                                <td class="DashboardText">
+                                                    @Html.ActionLink("My Events", "Details", "MyEvents", new { companyid = @Session["Companyid"], personid = @Session["personid"] }, new { style = "display: contents" })
+                                                </td>
+                                                <td class="DashboardRightText">
+                                                    <span class="glyphicon glyphicon-play-circle"></span>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </a>
+                            }
+
+
+                            if (@Session["Menu_Recruitment"].ToString() != "N")
+                            {
+                                <a href="@Url.Action("Details", "MyRecruitment", new { companyid = @Session["Companyid"], personid = @Session["personid"] })" title="Edit" style="display:block">
+                                    <div class="col-md-3  dashboard-icon col-sm-3">
+                                        <table style="width:100%">
+                                            <tr>
+                                                <td class="DashboardLeftText">
+                                                    <span class="glyphicon glyphicon-pawn"></span>
+                                                </td>
+                                                <td class="DashboardText">
+                                                    @Html.ActionLink("My Recruitment", "Details", "MyRecruitment", new { companyid = @Session["Companyid"], personid = @Session["personid"] }, new { style = "display: contents" })
+                                                </td>
+                                                <td class="DashboardRightText">
+                                                    <span class="glyphicon glyphicon-play-circle"></span>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </a>
+                            }
+                            if (@Session["Menu_MyQueries"].ToString() != "N")
+                            {
+                                <a href="@Url.Action("Details", "MyQueries", new { companyid = @Session["Companyid"], personid = @Session["personid"] })" title="Edit" style="display:block">
+                                    <div class="col-md-3  dashboard-icon col-sm-3">
+                                        <table style="width:100%">
+                                            <tr>
+                                                <td class="DashboardLeftText">
+                                                    <span class="glyphicon glyphicon-list"></span>
+                                                </td>
+                                                <td class="DashboardText">
+                                                    @Html.ActionLink("My Queries", "Details", "MyQueries", new { companyid = @Session["Companyid"], personid = @Session["personid"] }, new { style = "display: contents" })
+                                                </td>
+                                                <td class="DashboardRightText">
+                                                    <span class="glyphicon glyphicon-play-circle"></span>
+                                                </td>
+                                            </tr>
+                                        </table>
+
+                                    </div>
+                                </a>
+                            }
+                        }
+
+                        @if (@Session["Menu_MyPayments"].ToString() != "N")
+                        {
+                            <a href="@Url.Action("Details", "MyPayments", new { companyid = @Session["Companyid"], personid = @Session["personid"] })" title="Edit" style="display:block">
+                                <div class="col-md-3 dashboard-icon col-sm-3">
+                                    <table style="width:100%">
+                                        <tr>
+                                            <td class="DashboardLeftText">
+                                                <span class="glyphicon glyphicon-indent-left"></span>
+                                            </td>
+                                            <td class="DashboardText">
+                                                @Html.ActionLink("My Payments", "Details", "MyPayments", new { companyid = @Session["Companyid"], personid = @Session["personid"] }, new { style = "display: contents" })
+                                            </td>
+                                            <td class="DashboardRightText">
+                                                <span class="glyphicon glyphicon-play-circle"></span>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </a>
+                        }
+                    </div>
+                </div>
+                @*</fieldset>*@
+            </div>
+        </div>
+    </div>
+</body>
+</html>

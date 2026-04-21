@@ -1,0 +1,98 @@
+﻿@model Nursing_Homes.Models.Payments
+
+@{
+    ViewBag.Title = "Upload Download";
+}
+
+<head>
+    <script src="~/Scripts/jquery-1.11.1.js"></script>
+    <script src="~/Scripts/jquery-ui.min.js"></script>
+    <link href="~/Scripts/jquery-ui.min.css" rel="stylesheet" />
+    <script src="~/bootstrap/js/bootstrap.min.js"></script>
+    <link href="~/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/Site.css" rel="stylesheet" />
+
+</head>
+<body>
+
+    @using (Html.BeginForm("DownloadUploadTemplate", "MyPayments", FormMethod.Post, new { enctype = "multipart/form-data", paymentid = @Request.QueryString["paymentid"], companyid = @Session["companyid"], personid = @Session["personid"] }))
+
+    {
+        <div class="container">
+            <div class="logo col-sm-12 text-center col-md-12 ">
+                <img alt="" src="~/Images/logo.png" />
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+
+                    @if (@Session["AllowPayments"] == "y")
+                    {
+                        if (@Session["Status"] != null)
+                        {
+                            <div class='alert alert-warning'><strong>Warning! </strong>@Session["Status"]            <a href="../MyPayments/Create?companyid=@Session["companyid"]&personid=@Session["personid"]" class="btn btn-success">Join Now</a></div>
+                        }
+                    }
+
+                </div>
+            </div>
+
+            <div class="clearfix"></div>
+
+            <fieldset>
+
+                <legend class="legend">Upload/ Download Direct Debit Note</legend>
+                <div style="margin-top: 5px"></div>
+
+                <div class="test" style=" height: 500px; width: 1000px">
+                    <div style="width: 1000px">
+
+                        <div class="panel">
+                            <div style="margin-top: 5px"></div>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    @Html.TextBoxFor(model => model.PaymentID, new { @class = "hidden", @readonly = true })
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.TextBoxFor(model => model.CompanyID, new { @class = "hidden", @readonly = true })
+                                </div>
+                                <div class="col-md-3">
+
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.TextBoxFor(model => model.PersonID, new { @class = "hidden", @readonly = true })
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 5px"></div>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.DownloadUploadTemplate)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.TextBoxFor(model => model.DownloadUploadTemplate, new { @type = "file", @class = "form-control" })
+                                </div>
+                                <div class="col-md-3">
+
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.ActionLink("Download template", "DownloadTemplate")
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 5px"></div>
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <input type="submit" class="btn btn-success" name="actionType" value="Upload Direct Debit Form" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    }
+</body>

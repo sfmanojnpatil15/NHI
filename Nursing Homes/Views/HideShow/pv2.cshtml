@@ -1,0 +1,37 @@
+﻿@model Nursing_Homes.Models.RegisterMember
+<h2>@ViewBag.Message</h2>
+<h3>Pv2</h3>
+
+
+<script src="~/Scripts/jquery-1.11.1.js"></script>
+<script src="~/Scripts/jquery-ui.min.js"></script>
+<link href="~/Scripts/jquery-ui.min.css" rel="stylesheet" />
+<script src="~/bootstrap/js/bootstrap.min.js"></script>
+<link href="~/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/Site.css" rel="stylesheet" />
+
+<p>
+    This div is visible at start
+    <div class="row">
+        <div class="col-md-3">
+            @Html.DisplayNameFor(model => model.Address1)
+        </div>
+        <div class="col-md-3">
+            @Html.TextBoxFor(model => model.Address1, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Address1)
+        </div>
+        <div class="col-md-3">
+            @Html.DisplayNameFor(model => model.Address2)
+        </div>
+        <div class="col-md-3">
+            @Html.TextBoxFor(model => model.Address2, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Address2)
+        </div>
+    </div>
+</p>
+<button class="showhide">
+    Show/Hide div 1
+</button>
+<button id="hideme">
+    Hide me
+</button>

@@ -1,0 +1,68 @@
+2/16/2018 5:26:59 PM: Error Details :    at Nursing_Homes.Controllers.MyVettingController.GetNusringHome(Int32 CompanyId)
+2/16/2018 5:27:58 PM: Error Details :    at Nursing_Homes.Controllers.MyVettingController.GetNusringHome(Int32 CompanyId)
+2/16/2018 5:32:07 PM: 
+2/16/2018 5:34:10 PM: 
+2/16/2018 5:37:41 PM: 
+2/16/2018 5:43:20 PM: 
+2/16/2018 5:45:09 PM: 
+2/16/2018 5:51:52 PM: 
+2/16/2018 5:52:48 PM: Error In SendEmail
+2/16/2018 5:52:48 PM: Error Details :    at System.Net.Mail.SmtpTransport.SendMail(MailAddress sender, MailAddressCollection recipients, String deliveryNotify, Boolean allowUnicode, SmtpFailedRecipientException& exception)
+   at System.Net.Mail.SmtpClient.Send(MailMessage message)
+   at Nursing_Homes.Controllers.MyNursingHomesController.SendEmail(String sTomailid, String sFromMailId, String sTempalteBody, String sMailSubject, Int32 CompanyID, Int32 PersonID, Int32 iVettingId) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\MyNursingHomesController.cs:line 1237
+2/16/2018 5:53:13 PM: Error In SendEmail
+2/16/2018 5:53:13 PM: Error Details :    at System.Net.Mail.SmtpTransport.SendMail(MailAddress sender, MailAddressCollection recipients, String deliveryNotify, Boolean allowUnicode, SmtpFailedRecipientException& exception)
+   at System.Net.Mail.SmtpClient.Send(MailMessage message)
+   at Nursing_Homes.Controllers.MyNursingHomesController.SendEmail(String sTomailid, String sFromMailId, String sTempalteBody, String sMailSubject, Int32 CompanyID, Int32 PersonID, Int32 iVettingId) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\MyNursingHomesController.cs:line 1237
+2/16/2018 6:18:19 PM: 
+2/16/2018 6:21:07 PM:  New Log
+2/16/2018 6:21:07 PM: Garda Vetting Model validates failed
+2/16/2018 6:24:23 PM:  New Log
+2/16/2018 6:24:23 PM: Garda Vetting Model validates failed
+2/16/2018 6:26:24 PM:  New Log
+2/16/2018 6:26:24 PM: Garda Vetting Model validates failed
+2/16/2018 6:28:16 PM:  New Log
+2/16/2018 6:28:16 PM: Garda Vetting Model validates failed
+16/02/2018 6:53:56 PM: 
+16/02/2018 6:57:22 PM:  New Log
+16/02/2018 6:57:22 PM: Error in SetDefaultPersonPolicy: Error converting data type nvarchar to datetime.
+16/02/2018 6:57:58 PM:  New Log
+16/02/2018 6:57:58 PM: 
+ iVettingID :2424
+16/02/2018 6:58:00 PM: 
+16/02/2018 7:01:01 PM: 
+16/02/2018 7:03:04 PM: 
+16/02/2018 7:04:46 PM: 
+16/02/2018 7:06:36 PM: 
+16/02/2018 7:14:24 PM: 
+16/02/2018 7:24:21 PM: 
+16/02/2018 7:25:14 PM:  New Log
+16/02/2018 7:25:14 PM: Error in CreateCommunication 
+16/02/2018 7:25:17 PM:  New Log
+16/02/2018 7:25:17 PM: Error in GetOptions for addr_state
+16/02/2018 7:25:17 PM:  New Log
+16/02/2018 7:25:17 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+16/02/2018 7:25:19 PM:  New Log
+16/02/2018 7:25:19 PM: Error in GetOptions for addr_state
+16/02/2018 7:25:19 PM:  New Log
+16/02/2018 7:25:19 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+16/02/2018 7:25:20 PM:  New Log
+16/02/2018 7:25:20 PM: Error in GetOptions for addr_state
+16/02/2018 7:25:20 PM:  New Log
+16/02/2018 7:25:20 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+16/02/2018 7:25:48 PM:  New Log
+16/02/2018 7:25:48 PM: Error in GetOptions for addr_state
+16/02/2018 7:25:48 PM:  New Log
+16/02/2018 7:25:48 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195

@@ -1,0 +1,377 @@
+﻿@model Nursing_Homes.Models.RegisterMember
+
+<script src="~/Scripts/jquery-1.11.1.js"></script>
+<script src="~/Scripts/jquery-ui.min.js"></script>
+<link href="~/Scripts/jquery-ui.min.css" rel="stylesheet" />
+<script src="~/bootstrap/js/bootstrap.min.js"></script>
+<link href="~/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/Site.css" rel="stylesheet" />
+<script src="~/Scripts/ClientFunctions.js"></script>
+
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        SetValidateField();
+    })
+</script>
+<div class="container">
+
+    <div class="clearfix"></div>
+    <fieldset>
+        <legend class="legend">Organisation Sign-Up</legend>
+
+        <div class="panel">
+
+            <div class="panel-body">
+
+                <br />
+                <h2>Company/Owner Details:</h2>
+
+                <div class="row">
+                    <div class="col-md-3">
+                        @Html.DisplayNameFor(model => model.PartOfGroup)
+                    </div>
+                    <div class="col-md-3">
+                        @{
+                            var selectList = new SelectList(
+                                new List<SelectListItem>
+                                    {
+                                        new SelectListItem {Text = "Yes", Value = "1"},
+                                        new SelectListItem {Text = "No", Value = "0"},
+                                    }, "Value", "Text");
+                        }
+
+                        @Html.DropDownList("PartOfGroup", selectList, "Please Select", new { @class = "form-control", @onchange = "this.form.submit();"})
+                        @Html.ValidationMessageFor(model => model.PartOfGroup)
+                    </div>
+                    <div class="col-md-3">
+                        @Html.DisplayNameFor(model => model.GroupName)
+                    </div>
+                    <div class="col-md-3">
+                        @Html.TextBoxFor(model => model.GroupName, new { @class = "form-control" })
+
+                    </div>
+                </div>
+
+                <div style="margin-top: 5px"></div>
+
+                @if (@ViewBag.PartOfGroup == 1)
+                {
+                    <div class="row">
+                        <div class="col-md-3">
+                            @Html.DisplayNameFor(model => model.InvoicingByGroup)
+                        </div>
+                        <div class="col-md-3">
+                            @{
+                                var selectList1 = new SelectList(
+                                new List<SelectListItem>
+                                    {
+                                        new SelectListItem {Text = "Group", Value = "Y"},
+                                        new SelectListItem {Text = "Nursing Home", Value = "N"},
+                                    }, "Value", "Text");
+                            }
+
+                            @Html.DropDownList("InvoicingByGroup", selectList1, "Select Invoicing Method", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.InvoicingByGroup)
+                        </div>
+                        <div class="col-md-3">
+
+                        </div>
+                        <div class="col-md-3">
+
+                        </div>
+                    </div>
+                }
+
+                @*//GT:S:20161229:Trading Name field added.*@
+                <div style="margin-top: 5px"></div>
+                <div class="row">
+                    <div class="col-md-3">
+                        @Html.DisplayNameFor(model => model.TradingName)
+                    </div>
+                    <div class="col-md-3">
+                        @Html.TextBoxFor(model => model.TradingName, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.TradingName)
+                    </div>
+                    <div class="col-md-3">
+                    
+                    </div>
+                    <div class="col-md-3">
+
+                    </div>
+                </div>
+                @*//GT:E:20161229:Trading Name field added.*@
+
+                <div style="margin-top: 5px"></div>
+
+                <div class="row">
+                    <div class="col-md-3">
+                        @Html.DisplayNameFor(model => model.Address1)
+                    </div>
+                    <div class="col-md-3">
+                        @Html.TextBoxFor(model => model.Address1, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.Address1)
+                    </div>
+
+                    <div class="col-md-3">
+
+                    </div>
+                    <div class="col-md-3">
+
+                    </div>
+                </div>
+
+                <div style="margin-top: 5px"></div>
+                <div class="row">
+                    <div class="col-md-3">
+                        @Html.DisplayNameFor(model => model.Address2)
+                    </div>
+                    <div class="col-md-3">
+                        @Html.TextBoxFor(model => model.Address2, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.Address2)
+                    </div>
+
+                    <div class="col-md-3">
+                    </div>
+                    <div class="col-md-3">
+                    </div>
+                </div>
+
+                <div style="margin-top: 5px"></div>
+
+                <div class="row">
+                    <div class="col-md-3">
+                        @Html.DisplayNameFor(model => model.Address3)
+                    </div>
+                    <div class="col-md-3">
+                        @Html.TextBoxFor(model => model.Address3, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.Address3)
+                    </div>
+                    <div class="col-md-3">
+
+                    </div>
+                    <div class="col-md-3">
+
+                    </div>
+                </div>
+
+                @*//GT:S:20161229:Town Field added.*@
+                <div style="margin-top: 5px"></div>
+                <div class="row">
+                    <div class="col-md-3">
+                        @Html.DisplayNameFor(model => model.Town)
+                    </div>
+                    <div class="col-md-3">
+                        @Html.TextBoxFor(model => model.Town, new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-md-3">
+                    </div>
+                    <div class="col-md-3">
+
+                    </div>
+                </div>
+                @*//GT:E:20161229:Town Field added.*@
+
+                <div style="margin-top: 5px"></div>
+
+                <div class="row">
+                    <div class="col-md-3">
+                        @Html.DisplayNameFor(model => model.County)
+                    </div>
+                    <div class="col-md-3">
+                        @*@Html.TextBoxFor(model => model.County, new { @class = "form-control" })*@
+                        <select class="form-control" name="County" id="County">
+                            <option value="">Select County</option>
+                            @foreach (var item in new Nursing_Homes.Controllers.RegisterMemberController().GetOptions("addr_state"))
+                            {
+                                @*<option value="@item.Key">@item.Value</option>*@
+                                if (@ViewBag.County == @item.Value)
+                                {
+                                    <option selected value="@item.Key">@item.Value</option>
+                                }
+                                else
+                                {
+                                    <option value="@item.Key">@item.Value</option>
+                                }
+                            }
+                        </select>
+                        @Html.ValidationMessageFor(model => model.County)
+                    </div>
+                    <div class="col-md-3">
+
+                    </div>
+                    <div class="col-md-3">
+
+                    </div>
+                </div>
+
+                <div style="margin-top: 5px"></div>
+
+                <div class="row">
+                    <div class="col-md-3">
+                        @Html.DisplayNameFor(model => model.Country)
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-control" name="Country" id="Country">
+                            <option>Select Country</option>
+                            @foreach (var item in new Nursing_Homes.Controllers.RegisterMemberController().GetOptions("addr_country"))
+                            {
+                                if (@ViewBag.County == @item.Value)
+                                {
+                                    <option selected value="@item.Key">@item.Value</option>
+                                }
+                                else
+                                {
+                                    <option value="@item.Key">@item.Value</option>
+                                }
+                            }
+                        </select>
+                        @Html.ValidationMessageFor(model => model.Country)
+                    </div>
+
+                    <div class="col-md-3">
+
+                    </div>
+                    <div class="col-md-3">
+
+                    </div>
+                </div>
+                <h2>Owner/Owner Representative (for NHI members this person will be considered the Member of NHI and have associated voting rights)</h2>
+
+                <div class="row">
+                    <div class="col-md-3">
+                        @Html.DisplayNameFor(model => model.Person1FirstName)
+                    </div>
+                    <div class="col-md-3">
+                        @Html.TextBoxFor(model => model.Person1FirstName, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.Person1FirstName)
+                    </div>
+
+                    <div class="col-md-3">
+                        @Html.DisplayNameFor(model => model.Person1EmailAddress)
+                    </div>
+                    <div class="col-md-3">
+                        @Html.TextBoxFor(model => model.Person1EmailAddress, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.Person1EmailAddress)
+                    </div>
+
+                </div>
+
+                <div style="margin-top: 5px"></div>
+
+                <div class="row">
+                    <div class="col-md-3">
+                        @Html.DisplayNameFor(model => model.Person1LastName)
+                    </div>
+                    <div class="col-md-3">
+                        @Html.TextBoxFor(model => model.Person1LastName, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.Person1LastName)
+                    </div>
+                    <div class="col-md-3">
+                        @Html.DisplayNameFor(model => model.Person1MobileNo)
+                    </div>
+                    <div class="col-md-3">
+                        @Html.TextBoxFor(model => model.Person1MobileNo, new { @onkeypress = "return isNumberKey(event)", @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.Person1MobileNo)
+                    </div>
+                </div>
+
+                <div style="margin-top: 5px"></div>
+
+                <div class="row">
+
+                    <div class="col-md-3">
+                        @Html.DisplayNameFor(model => model.Person1Title)
+                    </div>
+                    <div class="col-md-3">
+                        @Html.TextBoxFor(model => model.Person1Title, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.Person1Title)
+                    </div>
+
+
+                    <div class="col-md-3">
+
+                    </div>
+                    <div class="col-md-3">
+
+                    </div>
+                </div>
+
+                <div style="margin-top: 5px"></div>
+
+                <h2>Website Portal Administrator for each nursing Home</h2>
+
+                <div style="margin-top: 5px"></div>
+
+                <div class="row">
+
+                    <div class="col-md-3">
+                        @Html.DisplayNameFor(model => model.AdminFirstName)
+                    </div>
+                    <div class="col-md-3">
+                        @Html.TextBoxFor(model => Model.AdminFirstName, new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-md-3">
+                        @Html.DisplayNameFor(model => model.AdminEmailAddress)
+                    </div>
+                    <div class="col-md-3">
+                        @Html.TextBoxFor(model => Model.AdminEmailAddress, new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div style="margin-top: 5px"></div>
+
+                <div class="row">
+
+                    <div class="col-md-3">
+                        @Html.DisplayNameFor(model => model.AdminlastName)
+                    </div>
+                    <div class="col-md-3">
+                        @Html.TextBoxFor(model => Model.AdminlastName, new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-md-3">
+                        @Html.DisplayNameFor(model => model.AdminPhone)
+                    </div>
+                    <div class="col-md-3">
+                        @Html.TextBoxFor(model => Model.AdminPhone, new { @onkeypress = "return isNumberKey(event)", @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.AdminPhone)
+                    </div>
+                </div>
+                <div style="margin-top: 5px"></div>
+
+                <div class="row">
+
+
+
+                </div>
+
+                <div style="margin-top: 15px"></div>
+
+                <div class="row">
+
+                    <div class="col-md-12">
+                        <h4> @Html.CheckBox("TermsAndCondition", false)   @Html.DisplayNameFor(model => model.TermsAndCondition)</h4>
+                        <b>Click <a href="http://nhi.ie/index.php?p=portaltsandcs">here</a>to view Terms & Conditions.</b>
+                    </div>
+                    <div class="col-md-12">
+                        
+                    </div>
+                </div>
+
+                <div style="margin-top: 5px"></div>
+
+
+
+                <div style="margin-top: 5px"></div>
+
+            </div>
+        </div>
+    </fieldset>
+
+
+
+
+</div>

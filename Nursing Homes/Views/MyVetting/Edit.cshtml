@@ -1,0 +1,809 @@
+﻿@*VS*@
+@model Nursing_Homes.Models.Vetting
+
+@{
+    ViewBag.Title = "Vetting Application Details";
+}
+
+<script src="~/Scripts/jquery-1.11.1.js"></script>
+<script src="~/Scripts/jquery-ui.min.js"></script>
+<link href="~/Scripts/jquery-ui.min.css" rel="stylesheet" />
+<script src="~/Scripts/ClientFunctions.js"></script>
+<script src="~/bootstrap/js/bootstrap.min.js"></script>
+<link href="~/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/Site.css" rel="stylesheet" />
+<link href='https://fonts.googleapis.com/css?family=Source Sans Pro' rel='stylesheet'>
+
+<script type="text/javascript">
+	function MakeAddressLine2Enable() {
+        if ($("#Line1").val() != '') {
+            $('#Line2').prop('readonly', false);
+        } 
+    }
+
+    $(document).ready(function () {
+        //RK:20170720:Display Option for create vettings applications for nursing homes linked with group
+        GardaVetting_Load();
+		//Gaurav Gurav, 19-11-2020
+		MakeAddressLine2Enable();
+        //RK:19Feb2018:Validate the Address based on No of Abode.
+        NoOfAbode();
+
+        HideShow();
+
+        $('#DateOfBirth').datepicker(
+            {
+                datepicker: "dd/mm/yy",
+                dateFormat: 'dd/mm/yy',
+                yearRange: "-100:-16",
+                changeMonth: true,
+                changeYear: true,
+                defaultDate: '-16y'
+
+            }
+        );// .attr('readonly', 'readonly');
+
+        $('#DateofConsent').datepicker(
+            {
+                datepicker: "dd/mm/yy",
+                dateFormat: 'dd/mm/yy',
+                //yearRange: ".5:0",
+                changeMonth: true,
+                changeYear: true,
+                minDate: '-180',
+                maxDate: 'today',
+            });
+
+        //.on("change", function (e) {
+        //    var DateofConsent = $(this).datepicker("getDate");
+        //    var minDate = new Date();
+        //    var CurrDate = new Date();
+        //    minDate.setDate(minDate.getDate() - 180); // Minus past 180 day
+        //    minDate.setHours(0, 0, 0, 0); // clear time portion for correct results
+
+        //    if (DateofConsent < minDate || DateofConsent > CurrDate) {
+        //        //$(this).datepicker("setDate", null);
+        //        //Set Validation msg
+        //        $("[data-valmsg-for='DateofConsent']").text("Please Select Valid Date.");
+        //        $("[data-valmsg-for='DateofConsent']").attr("class", "field-validation-error");
+        //        $("#DateofConsent").attr("class", "input-validation-error form-control hasDatepicker");
+        //    }
+        //    else {
+        //        $("[data-valmsg-for='DateofConsent']").text("");
+        //        $("[data-valmsg-for='DateofConsent']").attr("class", "field-validation-valid");
+        //        $("#DateofConsent").attr("class", "form-control hasDatepicker");
+        //    }
+        //});
+    });
+
+   
+    function validateEmail() {
+        var value = $('#DateOfBirth').val();
+        var iAge = getAge(value);
+        var isValid = true;
+        if (iAge >= 18) {
+
+            if ($("#Contact1Email").val() != $("#Contact1ConfirmEmail").val()) {
+                alert("Contact Emails don't match");
+                isValid = false;
+            }
+
+        } else if (iAge < 18 && iAge >= 16) {
+
+            if ($("#Contact2Email").val() != $("#Contact2ConfirmEmail").val()) {
+                alert("Parents Contact Emails don't match");
+                isValid = false;
+            }
+
+        }
+        return isValid;
+    }
+
+
+    function HideShow() {
+        var value = $('#DateOfBirth').val();
+        var iAge = getAge(value);
+
+        if (iAge >= 18) {
+
+            /* Display 1st Contact Info */
+            $('#ci1').show();
+
+            $('#Contact1Email').parent("div").show();
+            $('#Contact1Email').parent("div").prev().show();
+
+            $('#Contact1ConfirmEmail').parent("div").show();
+            $('#Contact1ConfirmEmail').parent("div").prev().show();
+
+            $('#Contact1No').parent("div").show();
+            $('#Contact1No').parent("div").prev().show();
+
+            /* Hide 2nd Contact Info */
+            $('#ci2').hide();
+
+            $("#Contact2Email").val('');
+            $('#Contact2Email').parent("div").prev().hide();
+            $('#Contact2Email').parent("div").hide();
+
+            $("#Contact2ConfirmEmail").val('');
+            $('#Contact2ConfirmEmail').parent("div").prev().hide();
+            $('#Contact2ConfirmEmail').parent("div").hide();
+
+            $("#Contact2No").val('');
+            $('#Contact2No').parent("div").prev().hide();
+            $('#Contact2No').parent("div").hide();
+
+        } else if (iAge < 18 && iAge >= 16) {
+
+            /* Hide 1st Contact Info */
+            $('#ci1').hide();
+
+            $("#Contact1Email").val('');
+            $('#Contact1Email').parent("div").prev().hide();
+            $('#Contact1Email').parent("div").hide();
+
+            $("#Contact1ConfirmEmail").val('');
+            $('#Contact1ConfirmEmail').parent("div").prev().hide();
+            $('#Contact1ConfirmEmail').parent("div").hide();
+
+            $("#Contact1No").val('');
+            $('#Contact1No').parent("div").prev().hide();
+            $('#Contact1No').parent("div").hide();
+
+            /* Display 2nd Contact Info */
+            $('#ci2').show();
+
+            $('#Contact2Email').parent("div").show();
+            $('#Contact2Email').parent("div").prev().show();
+
+            $('#Contact2ConfirmEmail').parent("div").show();
+            $('#Contact2ConfirmEmail').parent("div").prev().show();
+
+            $('#Contact2No').parent("div").show();
+            $('#Contact2No').parent("div").prev().show();
+        }
+        else {
+
+            //Added by RK on 02 Spet 2017
+            // $('#DateOfBirth').val('');
+
+            ///* Hide 2nd Contact Info and Display First Info */
+            $('#ci2').hide();
+            $("#Contact2Email").val('');
+            $('#Contact2Email').parent("div").prev().hide();
+            $('#Contact2Email').parent("div").hide();
+
+            $("#Contact2ConfirmEmail").val('');
+            $('#Contact2ConfirmEmail').parent("div").prev().hide();
+            $('#Contact2ConfirmEmail').parent("div").hide();
+
+            $("#Contact2No").val('');
+            $('#Contact2No').parent("div").prev().hide();
+            $('#Contact2No').parent("div").hide();
+
+            /* Display 1st Contact Info */
+            $('#ci1').show();
+
+            $('#Contact1Email').parent("div").show();
+            $('#Contact1Email').parent("div").prev().show();
+
+            $('#Contact1ConfirmEmail').parent("div").show();
+            $('#Contact1ConfirmEmail').parent("div").prev().show();
+
+            $('#Contact1No').parent("div").show();
+            $('#Contact1No').parent("div").prev().show();
+
+            //Added by RK on 02 Spet 2017
+            // $("#Contact1Email").val('');
+            // $("#Contact1ConfirmEmail").val('');
+            // $("#Contact1No").val('');
+
+        }
+    }
+
+
+    $(function () {
+        $('#DateOfBirth').change(function () {
+            HideShow();
+        });
+    });
+
+</script>
+
+<div class="container">
+
+    <div class="clearfix"></div>
+    <div style="margin-top: 15px"></div>
+    @if (TempData["Status"] != null)
+    {
+        <div class='alert alert-warning'><strong><span style="white-space: pre-line">@Model.vettingInvitationIssue</span></strong></div>
+
+
+    }
+    <fieldset>
+
+        <legend class="Text2" style="margin-left:5px;padding-bottom: 12px; padding-left: 0px;font-size: x-large;">Vetting Application Details</legend>
+        <div class="panel" style="border-color: #3d043d;border-radius: 24px;border-width: unset;">
+
+            <div class="panel-body">
+
+                <br />
+                <h2>Applicant Details:</h2>
+
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true)
+
+                    <fieldset>
+                        <div class="row" id="divNursingHomeId">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.NursingHomeId)
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-control" name="NursingHomeId" id="NursingHomeId">
+                                    <option value="">Please Select</option>
+                                    @foreach (var item in new Nursing_Homes.Controllers.MyVettingController().GetNusringHome(Convert.ToInt32(@Session["companyid"])))
+                                    {
+                                        if (@ViewBag.NursingHomeId == @item.Key)
+                                        {
+                                            <option value="@item.Key" selected>@item.Value</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@item.Key">@item.Value</option>
+                                        }
+                                    }
+                                </select>
+                                @Html.ValidationMessageFor(model => model.NursingHomeId)
+                            </div>
+                            <div class="col-md-3"></div>
+                            <div class="col-md-3"></div>
+                        </div>
+
+                        <div style="margin-top: 10px"></div>
+
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.ApplicationType)
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-control" name="ApplicationType" id="ApplicationType">
+                                    <option value="">Select Application Type</option>
+                                    @foreach (var item in new Nursing_Homes.Controllers.RegisterMemberController().GetOptions("gard_applicationtype"))
+                                    {
+                                        if (@ViewBag.applicationtype == @item.Key || @ViewBag.applicationtype == @item.Value)
+                                        {
+                                            <option selected value="@item.Key">@item.Value</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@item.Key">@item.Value</option>
+                                        }
+                                    }
+
+                                </select>
+                                @Html.ValidationMessageFor(model => model.ApplicationType)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.NHIRef)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.NHIRef, new { @class = "form-control", @readonly = true })
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 5px"></div>
+
+                        <h4>Personal Information</h4>
+
+                        <div style="margin-top: 5px"></div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.ForeName)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.ForeName, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.ForeName)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.MiddleName)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.MiddleName, new { @class = "form-control" })
+                                @*@Html.ValidationMessageFor(model => model.MiddleName)*@
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 5px"></div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Surname)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.Surname, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Surname)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.DateOfBirth)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.DateOfBirth, "{0:dd/MM/yyyy}", new { @class = "form-control", @onChange = "HideShowContactInfo(this.value);" })
+                                @Html.ValidationMessageFor(model => model.DateOfBirth)
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 5px"></div>
+
+                        <h4 id="ci1">Contact Information 1</h4>
+
+                        <div style="margin-top: 5px"></div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Contact1Email)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.Contact1Email, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Contact1Email)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Contact1ConfirmEmail)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.Contact1ConfirmEmail, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Contact1ConfirmEmail)
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 5px"></div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Contact1No)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.Contact1No, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Contact1No)
+                            </div>
+                            <div class="col-md-3">
+
+                            </div>
+                            <div class="col-md-3">
+
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 5px"></div>
+
+                        <h4 id="ci2">Contact Information 2</h4>
+
+                        <div style="margin-top: 5px"></div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Contact2Email)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.Contact2Email, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Contact2Email)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Contact2ConfirmEmail)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.Contact2ConfirmEmail, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Contact2ConfirmEmail)
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 5px"></div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Contact2No)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.Contact2No, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Contact2No)
+                            </div>
+                            <div class="col-md-3">
+
+                            </div>
+                            <div class="col-md-3">
+
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 5px"></div>
+                        <h4>Other Information</h4>
+                        <hr style="height:3px">
+                        @* job Titile *@
+                        <div style="margin-top: 5px"></div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.JobTitle)
+                            </div>
+                            <div class="col-md-3">
+                                @*@Html.TextBoxFor(model => model.JobTitle, new { @class = "form-control" })*@
+                                @*@Html.DropDownListFor(model => model.JobTitle, Nursing_Homes.Controllers.MyVettingController.GetTitleList(), new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.JobTitle)*@
+
+                                <select class="form-control" name="JobTitle" id="JobTitle">
+                                    <option value="" disabled selected hidden>Select Title</option>
+                                    @foreach (var item in new Nursing_Homes.Controllers.RegisterMemberController().GetOptions("gard_jobtitle"))
+                                    {
+                                        if (@ViewBag.JobTitle == @item.Value || @ViewBag.JobTitle == @item.Key)
+                                        {
+                                            <option value="@item.Key" selected>@item.Value</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@item.Key">@item.Value</option>
+                                        }
+
+                                    }
+                                </select>
+                                @Html.ValidationMessageFor(model => model.JobTitle)
+                            </div>
+                        </div>
+
+                        @* No Of FixedAbode *@
+                        <div style="margin-top: 5px"></div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.OfNoFixedAbode)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("OfNoFixedAbode", @Model.OfNoFixedAbode)
+                            </div>
+                        </div>
+
+                        @* Address 1 *@
+                        <div style="margin-top: 5px"></div>
+                        @if (@Model.OfNoFixedAbode == true)
+                        {
+                            <div class="row">
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.Line1)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.TextBoxFor(model => model.Line1, new { maxlength = "35", @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.Line1)
+                                </div>
+                            </div>
+
+                            @* Address 2 *@
+                            <div style="margin-top: 5px"></div>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.Line2)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.TextBoxFor(model => model.Line2, new { maxlength = "35", @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.Line2)
+                                </div>
+                            </div>
+
+                            @* Address 3 *@
+                            <div style="margin-top: 5px"></div>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.Line3)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.TextBoxFor(model => model.Line3, new { maxlength = "35", @class = "form-control" })
+                                </div>
+                            </div>
+
+                            @* Address 4 *@
+                            <div style="margin-top: 5px"></div>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.Line4)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.TextBoxFor(model => model.Line4, new { maxlength = "35", @class = "form-control" })
+                                </div>
+                            </div>
+
+                            @* Address 5 *@
+                            <div style="margin-top: 5px"></div>
+                            <div class="row">
+
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.Line5)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.TextBoxFor(model => model.Line5, new { maxlength = "35", @class = "form-control" })
+                                </div>
+
+                            </div>
+                        }
+                        else
+                        {
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    @Html.DisplayNameFor(model => model.Line1)
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.TextBoxFor(model => model.Line1, new { maxlength = "35", @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.Line1)
+                                </div>
+                            </div>
+
+                            if (@Model.Line2 != null)
+                            {
+                                <div style="margin-top: 5px"></div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        @Html.DisplayNameFor(model => model.Line2)
+                                    </div>
+                                    <div class="col-md-3">
+                                        @Html.TextBoxFor(model => model.Line2, new { maxlength = "35", @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.Line2)
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div style="margin-top: 5px"></div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        @Html.DisplayNameFor(model => model.Line2)
+                                    </div>
+                                    <div class="col-md-3">
+                                        @Html.TextBoxFor(model => model.Line2, new { maxlength = "35", @class = "form-control", @readonly = "readonly" })
+                                        @Html.ValidationMessageFor(model => model.Line2)
+                                    </div>
+                                </div>
+
+
+                            }
+                            if (@Model.Line3 != "")
+                            {
+                                <div style="margin-top: 5px"></div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        @Html.DisplayNameFor(model => model.Line3)
+                                    </div>
+                                    <div class="col-md-3">
+                                        @Html.TextBoxFor(model => model.Line3, new { maxlength = "35", @class = "form-control" })
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div style="margin-top: 5px"></div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        @Html.DisplayNameFor(model => model.Line3)
+                                    </div>
+                                    <div class="col-md-3">
+                                        @Html.TextBoxFor(model => model.Line3, new { maxlength = "35", @class = "form-control", @readonly = "readonly" })
+                                    </div>
+                                </div>
+                            }
+                            if (@Model.Line4 != "")
+                            {
+                                <div style="margin-top: 5px"></div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        @Html.DisplayNameFor(model => model.Line4)
+                                    </div>
+                                    <div class="col-md-3">
+                                        @Html.TextBoxFor(model => model.Line4, new { maxlength = "35", @class = "form-control" })
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div style="margin-top: 5px"></div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        @Html.DisplayNameFor(model => model.Line4)
+                                    </div>
+                                    <div class="col-md-3">
+                                        @Html.TextBoxFor(model => model.Line4, new { maxlength = "35", @class = "form-control", @readonly = "readonly" })
+                                    </div>
+                                </div>
+                            }
+                            if (@Model.Line5 != "")
+                            {
+                                <div style="margin-top: 5px"></div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        @Html.DisplayNameFor(model => model.Line5)
+                                    </div>
+                                    <div class="col-md-3">
+                                        @Html.TextBoxFor(model => model.Line5, new { maxlength = "35", @class = "form-control" })
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div style="margin-top: 5px"></div>
+                                <div class="row">
+
+                                    <div class="col-md-3">
+                                        @Html.DisplayNameFor(model => model.Line5)
+                                    </div>
+                                    <div class="col-md-3">
+                                        @Html.TextBoxFor(model => model.Line5, new { maxlength = "35", @class = "form-control", @readonly = "readonly" })
+                                    </div>
+
+                                </div>
+                            }
+                        }
+                        @* Post Code *@
+                        <div style="margin-top: 5px"></div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.PostCode)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.PostCode, new { maxlength = "15", @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.PostCode)
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 5px"></div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.RefNo)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.RefNo, new { @class = "form-control", @readonly = true })
+                            </div>
+                            <div class="col-md-3">
+
+                            </div>
+                            <div class="col-md-3">
+
+                            </div>
+                        </div>
+
+
+                        <div style="margin-top: 5px"></div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.AffiliateOrganisation)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.AffiliateOrganisation, new { @class = "form-control", @Readonly = true })
+                            </div>
+                            <div class="col-md-3">
+
+                            </div>
+                            <div class="col-md-3">
+
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 5px"></div>
+                        <div style="margin-top: 5px"></div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                @Html.CheckBox("DeclarationofConsent1", @Model.DeclarationofConsent1) <b>@Html.DisplayNameFor(model => model.DeclarationofConsent1)</b>
+                            </div>
+                            <div class="col-md-12">
+                                @Html.ValidationMessageFor(model => model.DeclarationofConsent1)
+                            </div>
+
+                        </div>
+
+                        <div style="margin-top: 5px"></div>
+                        <div style="margin-top: 5px"></div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                @Html.DisplayNameFor(model => model.DeclarationofConsent2)
+                            </div>
+                            <div class="col-md-12">
+                                @Html.CheckBox("DeclarationofConsent2", @Model.DeclarationofConsent2)
+                                @Html.ValidationMessageFor(model => model.DeclarationofConsent2)
+                            </div>
+
+                        </div>
+
+
+                        <div style="margin-top: 5px"></div>
+
+
+
+                        <div style="margin-top: 5px"></div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.DateofConsent)
+                            </div>
+                            <div class="col-md-3">
+
+                                @Html.TextBoxFor(model => model.DateofConsent, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.DateofConsent)
+
+                            </div>
+                            <div class="col-md-3">
+
+                            </div>
+                            <div class="col-md-3">
+
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 5px"></div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                @Html.CheckBox("DateofConsentDesc", @Model.DateofConsentDesc) @Html.DisplayNameFor(model => model.DateofConsentDesc)
+                                <b><br />Click <a href="http://nhi.ie/index.php?p=vettingtermsofuse">here</a>to view Terms & Conditions.</b>
+                            </div>
+                            <div class="col-md-12">
+                                @Html.ValidationMessageFor(model => model.DateofConsentDesc)
+                            </div>
+
+                        </div>
+
+                        <div style="margin-top: 5px"></div>
+                        @Html.Hidden("Status")
+                        @Html.Hidden("CompanyID", @Session["CompanyID"])
+                        @Html.Hidden("PersonID", @Session["personid"])
+                    </fieldset>
+
+                    <div>
+                        @if ((@ViewBag.Status == "Email Confirmed" || @ViewBag.Status == "Created" || @ViewBag.Status == "ReturnedError" || @ViewBag.Status == "Payment Completed") && (@ViewBag.EditRight == ""))
+                        {
+                            //{ TempData["urlName"] = Request.UrlReferrer.ToString(); }
+                            <input type="submit" class="btn btn-success" name="actionType" value="Update" />
+                        }
+                        @if (@ViewBag.Status == "Payment Completed" || @ViewBag.Status == "Returned - Error")
+                        {
+                            <input type="submit" class="btn btn-success" name="actionType" value="Submit To NHI" />
+
+                        }
+                        @*Added by rakesh on 24 Aug2017*@
+                        @if (@ViewBag.Status == "Created")
+                        {
+                            <input type="submit" class="btn btn-success" name="actionType" value="Resend Confirmation Email" />
+                        }
+
+                        @*@{TempData["backurl"] = Request.UrlReferrer.ToString();}*@
+                        @* @Html.ActionLink("Back to List", "Details", new { companyid = @Session["companyid"], personid = @Session["personid"] }, new { @class = "btn btn-success" })*@
+                        @Html.ActionLink("Back to List", "Details", new { companyid = @Session["companyid"], personid = @Session["personid"] }, new { @class = "btn btn-success" })
+
+                    </div>
+                }
+            </div>
+        </div>
+    </fieldset>
+
+</div>
+
+<script type="text/javascript">
+    $(function () {
+
+
+        if ($("#Contact1No").length > 0) {
+            $('#Contact1No').keypress(function (e) {
+                var key = (e.keyCode ? e.keyCode : e.which);
+                return (key == 8 || key == 9 || key == 127 || key == 27 || key == 13 || key == 43 || (key >= 48 && key <= 57) || (key >= 40 && key <= 41) || key == 32);
+            });
+        }
+
+        if ($("#Contact2No").length > 0) {
+            $('#Contact2No').keypress(function (e) {
+                var key = (e.keyCode ? e.keyCode : e.which);
+                return (key == 8 || key == 9 || key == 127 || key == 27 || key == 13 || key == 43 || (key >= 48 && key <= 57) || (key >= 40 && key <= 41) || key == 32);
+            });
+        }
+
+    });
+
+</script>

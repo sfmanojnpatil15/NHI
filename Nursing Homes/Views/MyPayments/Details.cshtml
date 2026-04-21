@@ -1,0 +1,98 @@
+﻿@*VS*@
+@model IEnumerable<Nursing_Homes.Models.Payments>
+@using GridMvc.Html
+@{
+    ViewBag.Title = "Payment Details";
+}
+<head>
+    <script src="~/Scripts/jquery-1.11.1.js"></script>
+    <script src="~/Scripts/jquery-ui.min.js"></script>
+    <link href="~/Scripts/jquery-ui.min.css" rel="stylesheet" />
+    <script src="~/bootstrap/js/bootstrap.min.js"></script>
+    <link href="~/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/Site.css" rel="stylesheet" />
+    <link href='https://fonts.googleapis.com/css?family=Source Sans Pro' rel='stylesheet'>
+    <script language="javascript">
+
+        /* Start Load */
+        $(document).ready(function () {
+
+            //Fade out payment message
+            $("#PaymentStatusId").fadeToggle(3000);
+
+        });
+        /* End Load */
+
+        function openPopupWindow() {
+            window.open('/MyPayments/Create?companyid=@Session["companyid"]', 'Page', "width=300, height=200");
+            return false;
+        }
+    </script>
+    <style>
+        /*Simple css hack to right align text*/
+        td[data-name='TotalQuotedPrice'] {
+            text-align: left;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="container">
+
+
+        <div class="row">
+            <div class="col-md-12">
+
+                @if (@Session["AllowPayments"] == "y")
+                {
+                    @*if (@Session["Status"] != null)
+                    {
+                      <!--  <div class='alert alert-warning'><strong>Warning! </strong>@Session["Status"] <a href="../MyPayments/Create?companyid=@Session["companyid"]&personid=@Session["personid"]" class="btn btn-success">Join Now</a></div>-->
+                    }*@
+                }
+
+                @if (TempData["PaymentStatus"] != null)
+                {
+                    <div class='alert alert-success' id="PaymentStatusId"><strong>Success..</strong>@TempData["PaymentStatus"] </div>
+                }
+
+            </div>
+        </div>
+
+        <div class="clearfix"></div>
+
+        <fieldset>
+
+            <legend class="Text2" style="margin-left:5px;padding-bottom: 12px; padding-left: 0px;font-size: x-large;">All Payments List</legend>
+            <div style="margin-top: 5px"></div>
+
+
+            <div>
+                <div>
+                    @*1000*@
+                    <div class="panel" style="border-color: #3d043d;border-radius: 24px;border-width: unset;">
+                        <div class="panel-body">
+
+                            @Html.Grid(Model).Columns(columns =>
+                            {
+
+                                columns.Add(c => c.CreatedDate).Titled("Date").Filterable(true);
+                                columns.Add(c => c.Description).Titled("Description").Filterable(true);
+                                columns.Add(c => c.PaymentFor).Titled("Payment For").Filterable(true);
+                                //DBC925-E:Display Company Name to verity payment
+                                columns.Add(c => c.CompanyName).Titled("Nursing Home Name").Filterable(true);
+                                columns.Add(c => c.TotalQuotedPrice).Titled("Amount ( € )").Filterable(true);
+                                columns.Add(c => c.Status).Titled("Payment Status").Filterable(true);
+                                columns.Add(c => c.DownloadUploadTemplate).Titled("Upload/ Download").Filterable(true).Sanitized(false)
+                                 .Encoded(false).RenderValueAs(c => Html.ActionLink(c.DownloadUploadTemplate, "DownloadUploadTemplate", "MyPayments", new { paymentid = c.PaymentID, companyid = @Session["companyid"], personid = @Session["personid"] }, new { }).ToHtmlString());
+
+
+                            }).WithPaging(10).Sortable(true)
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+</body>

@@ -1,0 +1,196 @@
+﻿@*VS*@
+@model IEnumerable<Nursing_Homes.Models.People>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width">
+    <link href="~/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="~/Scripts/jquery-ui.min.js"></script>
+    <link href="~/Content/Site.css" rel="stylesheet" />
+
+    
+    <link href='https://fonts.googleapis.com/css?family=Source Sans Pro' rel='stylesheet'>
+    
+
+    <style type="text/css">
+        .pg-normal {
+            color: #fdf3f3;
+            font-size: 15px;
+            cursor: pointer;
+            background: #3d043d;
+            padding: 2px 4px 2px 4px;
+        }
+
+        .pg-selected {
+            color: #f7f7fb;
+            font-size: 15px;
+            background: #3d043d;
+            padding: 2px 4px 2px 4px;
+        }
+
+        a {
+            color: #0c0c0c;
+            text-decoration: none;
+        }
+    </style>
+    <script type="text/javascript">
+
+        function Pager(tableName, itemsPerPage) {
+
+            this.tableName = tableName;
+
+            this.itemsPerPage = itemsPerPage;
+
+            this.currentPage = 1;
+
+            this.pages = 0;
+
+            this.inited = false;
+
+            this.showRecords = function (from, to) {
+
+                var rows = document.getElementById(tableName).rows;
+
+                // i starts from 1 to skip table header row
+
+                for (var i = 1; i < rows.length; i++) {
+
+                    if (i < from || i > to)
+
+                        rows[i].style.display = 'none';
+
+                    else
+
+                        rows[i].style.display = '';
+
+                }
+
+            }
+
+            this.showPage = function (pageNumber) {
+
+                if (!this.inited) {
+
+                    alert("not inited");
+
+                    return;
+
+                }
+
+                var oldPageAnchor = document.getElementById('pg' + this.currentPage);
+
+                oldPageAnchor.className = 'pg-normal';
+
+                this.currentPage = pageNumber;
+
+                var newPageAnchor = document.getElementById('pg' + this.currentPage);
+
+                newPageAnchor.className = 'pg-selected';
+
+                var from = (pageNumber - 1) * itemsPerPage + 1;
+
+                var to = from + itemsPerPage - 1;
+
+                this.showRecords(from, to);
+
+            }
+
+            this.prev = function () {
+
+                if (this.currentPage > 1)
+
+                    this.showPage(this.currentPage - 1);
+
+            }
+
+            this.next = function () {
+
+                if (this.currentPage < this.pages) {
+
+                    this.showPage(this.currentPage + 1);
+
+                }
+
+            }
+
+            this.init = function () {
+
+                var rows = document.getElementById(tableName).rows;
+
+                var records = (rows.length - 1);
+
+                this.pages = Math.ceil(records / itemsPerPage);
+
+                this.inited = true;
+
+            }
+
+            this.showPageNav = function (pagerName, positionId) {
+
+                if (!this.inited) {
+
+                    alert("not inited");
+
+                    return;
+
+                }
+
+                var element = document.getElementById(positionId);
+
+                var pagerHtml = '<span onclick="' + pagerName + '.prev();" class="pg-normal"> « </span> ';
+
+                for (var page = 1; page <= this.pages; page++)
+
+                    pagerHtml += '<span id="pg' + page + '" class="pg-normal" onclick="' + pagerName + '.showPage(' + page + ');">' + page + '</span> ';
+
+                pagerHtml += '<span onclick="' + pagerName + '.next();" class="pg-normal"> »</span>';
+
+                element.innerHTML = pagerHtml;
+
+            }
+
+        }
+
+    </script>
+</head>
+<body>
+    <div class="container">
+
+        <div class="clearfix"></div>
+
+        <div class="row">
+            <div class="col-md-12">
+
+                @if (@ViewBag.CommunicationUpdated != null)
+                {
+                    @*<div class='alert alert-warning'><strong>Error: </strong>@ViewBag.CommunicationUpdated </div>*@
+                }
+
+                @if (@TempData["EmailSent"] != null && @TempData["EmailSent"] != "")
+                {
+                    <div class='alert alert-info'>@TempData["EmailSent"]</div>
+                }
+
+
+                @if (@Session["AllowPayments"] == "y")
+                {
+                    if (@Session["Status"] != null)
+                    {
+                       <!-- <div class='alert alert-warning'><strong>Warning! </strong>@Session["Status"]            <a href="../MyPayments/Create?companyid=@Session["companyid"]&personid=@Session["personid"]" class="btn btn-success">Join Now</a></div>-->
+                    }
+                }
+
+                @*PIBHO:S:20170227 - Comment code to fix issue related to Add People Button*@
+                <a href="../MyPeople/Create?companyid=@Session["companyid"]&personid=@Session["personid"]" class="btn btn-success">Add People</a>
+                <a href="../MyPeople/SetPersonFields?companyid=@Session["companyid"]&personid=@Session["personid"]" class="btn btn-success">Change Communication Options</a>
+                <a href="../AccessRights/Details?companyid=@Session["companyid"]&personid=@Session["personid"]" class="btn btn-success hide">Access Rights</a>
+            </div>
+        </div>
+    </div>
+    <div style="margin-top: 15px"></div>
+    @{ Html.RenderPartial("~/Views/MyPeople/_ActivePartial.cshtml"); }
+    @{ Html.RenderPartial("~/Views/MyPeople/_InactivePartial.cshtml"); }
+</body>
+</html>

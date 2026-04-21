@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title - Nursing Home</title>
+    <link href="~/Images/NHI Logo Purple.jpg" rel="shortcut icon" type="image/x-icon" />
+    <meta name="viewport" content="width=device-width" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"> 
+    <link href="~/Content/Site.css" rel="stylesheet" />
+    <link href='https://fonts.googleapis.com/css?family=Source Sans Pro' rel='stylesheet'>
+</head>
+<body>
+    <header>
+
+        <div class="col-md-12 col-sm-12">
+            <section id="login"></section>
+        </div>
+
+    </header>
+    <div id="body">
+        <div class="container">
+            @RenderSection("featured", required: false)
+            <section class="">
+                @RenderBody()
+            </section>
+        </div>
+    </div>
+    <footer>
+        <div class="container">
+            @*<div class="text-center footer">
+                Developed By <a href="http://www.greytrix.com">Greytrix India Pvt Ltd.</a>
+                Designed By <a href="mailto:crm@greytrix.com">CRM Services</a>
+            </div>*@
+        </div>
+    </footer>
+
+    @*@Scripts.Render("~/bundles/jquery")*@
+    @RenderSection("scripts", required: false)
+</body>
+</html>

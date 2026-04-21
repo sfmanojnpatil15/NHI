@@ -1,0 +1,233 @@
+28/02/2018 12:20:39 PM: 
+28/02/2018 12:20:57 PM:  New Log
+28/02/2018 12:20:57 PM: Error in CreateCommunication 
+28/02/2018 12:21:05 PM:  New Log
+28/02/2018 12:21:05 PM: Error in GetOptions for addr_state
+28/02/2018 12:21:05 PM:  New Log
+28/02/2018 12:21:05 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 12:21:06 PM:  New Log
+28/02/2018 12:21:06 PM: Error in GetOptions for addr_state
+28/02/2018 12:21:06 PM:  New Log
+28/02/2018 12:21:06 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 12:21:07 PM:  New Log
+28/02/2018 12:21:07 PM: Error in GetOptions for addr_state
+28/02/2018 12:21:07 PM:  New Log
+28/02/2018 12:21:07 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 12:21:21 PM:  New Log
+28/02/2018 12:21:21 PM: Error in GetOptions for addr_state
+28/02/2018 12:21:21 PM:  New Log
+28/02/2018 12:21:21 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 12:33:39 PM: 
+28/02/2018 12:36:11 PM: 
+28/02/2018 12:36:18 PM:  New Log
+28/02/2018 12:36:18 PM: Error in CreateCommunication 
+28/02/2018 12:36:23 PM:  New Log
+28/02/2018 12:36:23 PM: Error in GetOptions for addr_state
+28/02/2018 12:36:23 PM:  New Log
+28/02/2018 12:36:23 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1193
+28/02/2018 12:36:25 PM:  New Log
+28/02/2018 12:36:25 PM: Error in GetOptions for addr_state
+28/02/2018 12:36:25 PM:  New Log
+28/02/2018 12:36:25 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1193
+28/02/2018 12:36:25 PM:  New Log
+28/02/2018 12:36:25 PM: Error in GetOptions for addr_state
+28/02/2018 12:36:25 PM:  New Log
+28/02/2018 12:36:25 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1193
+28/02/2018 12:36:28 PM:  New Log
+28/02/2018 12:36:28 PM: Error in GetOptions for addr_state
+28/02/2018 12:36:28 PM:  New Log
+28/02/2018 12:36:28 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1193
+28/02/2018 12:39:17 PM: 
+28/02/2018 12:39:34 PM:  New Log
+28/02/2018 12:39:34 PM: Error in CreateCommunication 
+28/02/2018 12:39:38 PM:  New Log
+28/02/2018 12:39:38 PM: Error in GetOptions for addr_state
+28/02/2018 12:39:38 PM:  New Log
+28/02/2018 12:39:38 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 12:39:40 PM:  New Log
+28/02/2018 12:39:40 PM: Error in GetOptions for addr_state
+28/02/2018 12:39:40 PM:  New Log
+28/02/2018 12:39:40 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 12:39:40 PM:  New Log
+28/02/2018 12:39:40 PM: Error in GetOptions for addr_state
+28/02/2018 12:39:40 PM:  New Log
+28/02/2018 12:39:40 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 12:39:58 PM:  New Log
+28/02/2018 12:39:58 PM: Error in GetOptions for addr_state
+28/02/2018 12:39:58 PM:  New Log
+28/02/2018 12:39:58 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 3:38:16 PM: 
+28/02/2018 3:38:24 PM:  New Log
+28/02/2018 3:38:24 PM: Error in CreateCommunication 
+28/02/2018 3:38:27 PM:  New Log
+28/02/2018 3:38:27 PM: Error in GetOptions for addr_state
+28/02/2018 3:38:28 PM:  New Log
+28/02/2018 3:38:28 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 3:38:29 PM:  New Log
+28/02/2018 3:38:29 PM: Error in GetOptions for addr_state
+28/02/2018 3:38:29 PM:  New Log
+28/02/2018 3:38:29 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 3:38:30 PM:  New Log
+28/02/2018 3:38:30 PM: Error in GetOptions for addr_state
+28/02/2018 3:38:30 PM:  New Log
+28/02/2018 3:38:30 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 3:38:34 PM:  New Log
+28/02/2018 3:38:34 PM: Error in GetOptions for addr_state
+28/02/2018 3:38:34 PM:  New Log
+28/02/2018 3:38:34 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 3:38:34 PM:  New Log
+28/02/2018 3:38:34 PM: Error in GetOptions for addr_state
+28/02/2018 3:38:34 PM:  New Log
+28/02/2018 3:38:34 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 3:38:35 PM:  New Log
+28/02/2018 3:38:35 PM: Error in GetOptions for addr_state
+28/02/2018 3:38:35 PM:  New Log
+28/02/2018 3:38:35 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 3:39:28 PM:  New Log
+28/02/2018 3:39:28 PM: Error in GetOptions for addr_state
+28/02/2018 3:39:29 PM:  New Log
+28/02/2018 3:39:29 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 3:39:36 PM:  New Log
+28/02/2018 3:39:36 PM: Error in GetOptions for addr_state
+28/02/2018 3:39:36 PM:  New Log
+28/02/2018 3:39:36 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 3:39:37 PM:  New Log
+28/02/2018 3:39:37 PM: Error in GetOptions for addr_state
+28/02/2018 3:39:37 PM:  New Log
+28/02/2018 3:39:37 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 3:39:37 PM:  New Log
+28/02/2018 3:39:37 PM: Error in GetOptions for addr_state
+28/02/2018 3:39:37 PM:  New Log
+28/02/2018 3:39:37 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 3:54:55 PM: 
+28/02/2018 3:55:19 PM:  New Log
+28/02/2018 3:55:19 PM: Error in CreateCommunication 
+28/02/2018 3:55:22 PM:  New Log
+28/02/2018 3:55:22 PM: Error in GetOptions for addr_state
+28/02/2018 3:55:22 PM:  New Log
+28/02/2018 3:55:22 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 3:55:24 PM:  New Log
+28/02/2018 3:55:24 PM: Error in GetOptions for addr_state
+28/02/2018 3:55:24 PM:  New Log
+28/02/2018 3:55:24 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 3:55:25 PM:  New Log
+28/02/2018 3:55:25 PM: Error in GetOptions for addr_state
+28/02/2018 3:55:25 PM:  New Log
+28/02/2018 3:55:25 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 3:55:43 PM:  New Log
+28/02/2018 3:55:43 PM: Error in GetOptions for addr_state
+28/02/2018 3:55:43 PM:  New Log
+28/02/2018 3:55:43 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 3:55:43 PM:  New Log
+28/02/2018 3:55:43 PM: Error in GetOptions for addr_state
+28/02/2018 3:55:43 PM:  New Log
+28/02/2018 3:55:43 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 3:55:44 PM:  New Log
+28/02/2018 3:55:44 PM: Error in GetOptions for addr_state
+28/02/2018 3:55:44 PM:  New Log
+28/02/2018 3:55:44 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 3:57:15 PM:  New Log
+28/02/2018 3:57:15 PM: Error in GetOptions for addr_state
+28/02/2018 3:57:15 PM:  New Log
+28/02/2018 3:57:15 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 3:57:15 PM:  New Log
+28/02/2018 3:57:15 PM: Error in GetOptions for addr_state
+28/02/2018 3:57:15 PM:  New Log
+28/02/2018 3:57:15 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195
+28/02/2018 3:57:15 PM:  New Log
+28/02/2018 3:57:15 PM: Error in GetOptions for addr_state
+28/02/2018 3:57:15 PM:  New Log
+28/02/2018 3:57:15 PM: Error Details :    at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Nursing_Homes.Controllers.RegisterMemberController.GetOptions(String sCaptionFamily) in e:\Rakesh Kadav\Sage CRM Projects\DB Computer SolutionLtd\DB Nursing Home\Data\Source Code\Web Source Code\Nursing Homes\Nursing Homes\Controllers\RegisterMemberController.cs:line 1195

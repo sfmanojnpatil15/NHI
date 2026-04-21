@@ -1,0 +1,522 @@
+﻿@*VS*@
+@model Nursing_Homes.Models.People
+
+@{
+                /**/
+
+                ViewBag.Title = "Update Person Details";
+}
+
+<script src="~/Scripts/jquery-1.11.1.js"></script>
+<script src="~/Scripts/jquery-ui.min.js"></script>
+<link href="~/Scripts/jquery-ui.min.css" rel="stylesheet" />
+<script src="~/bootstrap/js/bootstrap.min.js"></script>
+<link href="~/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/Site.css" rel="stylesheet" />
+<link href='https://fonts.googleapis.com/css?family=Source Sans Pro' rel='stylesheet'>
+<script>
+    function showAlert(EleOverlay, CBIdent) {
+        var oCB = document.getElementById(CBIdent);
+        if (oCB.disabled) {
+            alert("As you are currently not a  member of NHI you do not have access to these communications.\nIf you wish to enquire about membership with NHI please email info@nhi.ie");
+        }
+        else {
+            EleOverlay.style.display = "none";
+            oCB.checked = !oCB.checked;
+        }
+
+    };
+</script>
+<style>
+    #CheckBoxOverlay {
+        position: relative;
+        display: inline;
+    }
+
+        #CheckBoxOverlay div {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            cursor: pointer;
+        }
+</style>
+<div class="container">
+
+    <div class="clearfix"></div>
+    <fieldset>
+
+        <legend class="Text2" style="margin-left:5px;padding-bottom: 12px; padding-left: 0px;font-size: x-large;">Person Details</legend>
+        <div class="panel" style="border-color: #3d043d;border-radius: 24px;border-width: unset;">
+
+            <div class="panel-body">
+
+                <br />
+                <h2>Person Details:</h2>
+
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true)
+                    @Html.TextBoxFor(model => model.iEmailID, new { @class = "hidden" })
+                    @Html.TextBoxFor(model => model.iPhoneID, new { @class = "hidden" })
+                    <fieldset>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.PersonFirstName)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.PersonFirstName, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.PersonFirstName)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.PersonLasttName)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.PersonLasttName, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.PersonLasttName)
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 5px"></div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Title)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Role)
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-control" name="Role" id="Role">
+                                    <option value="">Select Role</option>
+                                    @foreach (var item in new Nursing_Homes.Controllers.RegisterMemberController().GetOptions("pers_role"))
+                                    {
+                                        if (@ViewBag.Role == @item.Key || @ViewBag.Role == @item.Value)
+                                        {
+                                            <option selected value="@item.Key">@item.Value</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@item.Key">@item.Value</option>
+                                        }
+                                    }
+                                </select>
+                                @Html.ValidationMessageFor(model => model.Role)
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 5px"></div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Phone)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.Phone, new { @class = "form-control", @onkeypress = "return isNumberKey(event)" })
+                                @Html.ValidationMessageFor(model => model.Phone)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Email)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.Email, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Email)
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 20px"></div>
+                        <h2>Communications:</h2>
+                        @if (Session["MembershipStatus"].ToString() != "Member")
+
+                        {
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <!--@Html.DisplayNameFor(model => model.Financial)-->
+                                    Registered Provider/Commercial Updates :
+                                </div>
+                                <div class="col-md-2" id="CheckBoxOverlay">
+                                    @Html.CheckBox("Financial", @Model.Financial, new { @id = "Financial", @disabled = "disabled" })
+                                    <div onclick="showAlert(this,'Financial')"></div>
+                                </div>
+                                <div class="col-md-4">
+                                    <!--@Html.DisplayNameFor(model => model.hr)-->
+                                    Workforce/HR :
+                                </div>
+                                <div class="col-md-2" id="CheckBoxOverlay">
+                                    @Html.CheckBox("hr", @Model.hr, new { @id = "hr", @disabled = "disabled" })
+                                    <div onclick="showAlert(this,'hr')"></div>
+                                </div>
+
+
+                            </div>
+                            <div style="margin-top: 5px"></div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <!--@Html.DisplayNameFor(model => model.Marketing)-->
+                                    Members General Updates :
+                                </div>
+                                <div class="col-md-2" id="CheckBoxOverlay">
+                                    @Html.CheckBox("Marketing", @Model.Marketing, new { @id = "Marketing", @disabled = "disabled" })
+                                    <div onclick="showAlert(this,'Marketing')"></div>
+                                </div>
+                                <div class="col-md-4">
+                                    <!--@Html.DisplayNameFor(model => model.Gardavetting)-->
+                                    Garda Vetting :
+                                </div>
+                                <div class="col-md-2">
+
+                                    @Html.CheckBox("Gardavetting", @Model.Gardavetting)
+                                </div>
+
+
+                            </div>
+                            <div style="margin-top: 5px"></div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <!--@Html.DisplayNameFor(model => model.Recruitment)-->
+                                    Regulatory and Clinical :
+                                </div>
+                                <div class="col-md-2" id="CheckBoxOverlay">
+                                    @Html.CheckBox("Marketing", @Model.Recruitment, new { @id = "Recruitment", @disabled = "disabled" })
+                                    <div onclick="showAlert(this,'Recruitment')"></div>
+                                </div>
+                                <div class="col-md-4">
+                                    <!--@Html.DisplayNameFor(model => model.Accounts)-->
+                                    Accounts :
+                                </div>
+                                <div class="col-md-2">
+
+                                    @Html.CheckBox("Accounts", @Model.Accounts)
+                                </div>
+
+                            </div>
+
+
+
+                            <div style="margin-top: 5px"></div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <!--@Html.DisplayNameFor(model => model.NHImeetings)-->
+                                    NHI Governance (AGM, Regional Meetings) :
+                                </div>
+                                <div class="col-md-2" id="CheckBoxOverlay">
+                                    @Html.CheckBox("NHImeetings", @Model.NHImeetings, new { @id = "NHImeetings", @disabled = "disabled" })
+                                    <div onclick="showAlert(this,'NHImeetings')"></div>
+                                </div>
+                                <div class="col-md-4">
+                                    <!--@Html.DisplayNameFor(model => model.NHIevents)-->
+                                    Events :
+                                </div>
+                                <div class="col-md-2" id="CheckBoxOverlay">
+                                    @Html.CheckBox("NHIevents", @Model.NHIevents, new { @id = "NHIevents", @disabled = "disabled" })
+                                    <div onclick="showAlert(this,'NHIevents')"></div>
+                                </div>
+
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    @Html.DisplayNameFor(model => model.NHITraining)
+                                    @*Training :*@
+                                </div>
+                                <div class="col-md-2" id="CheckBoxOverlay">
+                                    @Html.CheckBox("NHITraining", @Model.NHITraining, new { @id = "NHITraining", @disabled = "disabled" })
+                                    <div onclick="showAlert(this,'NHITraining')"></div>
+                                </div>
+                                <div class="col-md-4">
+                                    @Html.DisplayNameFor(model => model.NHIActCordinator)
+                                    @*Activity Coordinator :*@
+                                </div>
+                                <div class="col-md-4">
+                                    @Html.CheckBox("NHIActCordinator", @Model.NHIActCordinator, new { @id = "NHIActCordinator", @disabled = "disabled" })
+                                    <div onclick="showAlert(this,'NHIActCordinator')"></div>
+                                </div>
+                            </div>
+
+                        }
+
+                        else
+                        {
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <!--@Html.DisplayNameFor(model => model.Financial)-->
+                                    Registered Provider/Commercial Updates :
+                                </div>
+                                <div class="col-md-2">
+                                    @Html.CheckBox("Financial", @Model.Financial)
+                                </div>
+                                <div class="col-md-4">
+                                    <!--@Html.DisplayNameFor(model => model.hr)-->
+                                    Workforce/HR :
+                                </div>
+                                <div class="col-md-2">
+                                    @Html.CheckBox("hr", @Model.hr)
+                                </div>
+                            </div>
+                            <div style="margin-top: 5px"></div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <!--@Html.DisplayNameFor(model => model.Marketing)-->
+                                    Members General Updates :
+                                </div>
+                                <div class="col-md-2">
+                                    @Html.CheckBox("Marketing", @Model.Marketing)
+                                </div>
+                                <div class="col-md-4">
+                                    <!--@Html.DisplayNameFor(model => model.Gardavetting)-->
+                                    Garda Vetting :
+                                </div>
+                                <div class="col-md-2">
+
+                                    @Html.CheckBox("Gardavetting", @Model.Gardavetting)
+                                </div>
+
+
+                            </div>
+                            <div style="margin-top: 5px"></div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <!--@Html.DisplayNameFor(model => model.Recruitment)-->
+                                    Regulatory and Clinical :
+                                </div>
+                                <div class="col-md-2">
+                                    @Html.CheckBox("Recruitment", @Model.Recruitment)
+                                </div>
+                                <div class="col-md-4">
+                                    <!--@Html.DisplayNameFor(model => model.Accounts)-->
+                                    Accounts :
+                                </div>
+                                <div class="col-md-2">
+
+                                    @Html.CheckBox("Accounts", @Model.Accounts)
+                                </div>
+
+                            </div>
+
+
+
+                            <div style="margin-top: 5px"></div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <!--@Html.DisplayNameFor(model => model.NHImeetings)-->
+                                    NHI Governance (AGM, Regional Meetings) :
+                                </div>
+                                <div class="col-md-2">
+                                    @Html.CheckBox("NHImeetings", @Model.NHImeetings)
+                                </div>
+                                <div class="col-md-4">
+                                    <!--@Html.DisplayNameFor(model => model.NHIevents)-->
+                                    Events :
+                                </div>
+                                <div class="col-md-2">
+                                    @Html.CheckBox("NHIevents", @Model.NHIevents)
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    @Html.DisplayNameFor(model => model.NHITraining)
+                                    @*  Training :*@
+                                </div>
+                                <div class="col-md-2">
+                                    @Html.CheckBox("NHITraining", @Model.NHITraining)
+                                </div>
+                                <div class="col-md-4">
+                                    @Html.DisplayNameFor(model => model.NHIActCordinator)
+                                    @*  Activity Coordinator :*@
+                                </div>
+                                <div class="col-md-2">
+                                    @Html.CheckBox("NHIActCordinator", @Model.NHIActCordinator)
+                                </div>
+                            </div>
+                        }
+                        <div style="margin-top: 20px"></div>
+
+
+                        <div style="margin-top: 5px"></div>
+
+
+                        <div class="row">
+                            <div class="col-md-3">
+
+                            </div>
+                            <div class="col-md-3">
+
+                            </div>
+                            <div class="col-md-3">
+
+                            </div>
+                            <div class="col-md-3">
+
+                            </div>
+                        </div>
+                        <div style="margin-top: 20px"></div>
+
+                        <h2>Portal Details :</h2>
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.IsEnabled)
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-control" name="IsEnabled" id="IsEnabled">
+
+                                    @foreach (var item in new Nursing_Homes.Controllers.MyPeopleController().GetIsEnalbleList())
+                                    {
+                                        if (@ViewBag.IsEnabled == @item.Key || @ViewBag.IsEnabled == @item.Value)
+                                        {
+                                            <option selected value="@item.Key">@item.Value</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@item.Key">@item.Value</option>
+                                        }
+                                    }
+
+                                </select>
+
+                                @Html.ValidationMessageFor(model => model.IsEnabled)
+                            </div>
+                            <div class="col-md-6">
+                                <p style="color: #3C1053;font-weight: bold;">Note: Portal acess not required by all staff. Select communication will be send regardless of portal acess.</p>
+                            </div>
+                            @*<div class="col-md-3">
+
+                                </div>*@
+
+                        </div>
+
+                        @* VS*@
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.UserName)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.UserName, new { @class = "form-control", @readonly = true })
+                                @Html.HiddenFor(model => model.CompanyID)
+                                @Html.HiddenFor(model => model.Email)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Password)
+                            </div>
+                            <div class="col-md-3">
+                                @*@Html.TextBoxFor(model => model.Password, new { @class = "form-control" })*@
+                                @*@Html.PasswordFor(model => model.Password, new { @class = "form-control" })*@
+                                <input type="Password" name="Password" id="password" value=@Model.Password />
+                            </div>
+
+                        </div>
+                        <div style="margin-top: 15px"></div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model.Status)
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-control" name="Status" id="Status">
+                                    @*<option value="">Select</option>*@
+                                    @foreach (var item in new Nursing_Homes.Controllers.MyPeopleController().GetActiveInactive())
+                                    {
+                                        if (@ViewBag.Status == @item.Key || @ViewBag.Status == @item.Value)
+                                        {
+                                            <option selected value="@item.Key">@item.Value</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@item.Key">@item.Value</option>
+                                        }
+
+                                    }
+
+                                </select>
+
+                                @Html.ValidationMessageFor(model => model.Status)
+                            </div>
+
+                            <div class="col-md-6">
+                                <p style="color: #3C1053;font-weight: bold;">Note: If No is selected user will listed as 'Inactive', portal acess will be removed and they will no longer receive communications.</p>
+
+                            </div>
+                            @*<div class="col-md-3">
+
+                                </div>*@
+                        </div>
+                        @* VS*@
+                        @*S:RK:Security Policy Menus*@
+                        <br>
+                        <h2>Security Access:</h2>
+                        <div style="margin-top: 10px"></div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model._Menu_GroupDetails)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("_Menu_GroupDetails", @Model._Menu_GroupDetails)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model._Menu_MyNursingHome)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("_Menu_MyNursingHome", @Model._Menu_MyNursingHome)
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model._Menu_MyPeopleAdmin)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("_Menu_MyPeopleAdmin", @Model._Menu_MyPeopleAdmin)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model._Menu_MyVetting)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("_Menu_MyVetting", @Model._Menu_MyVetting)
+                                @Html.Label("", @Model._Menu_MyVetting_Status)
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model._Menu_MyPayments)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("_Menu_MyPayments", @Model._Menu_MyPayments)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.DisplayNameFor(model => model._Menu_CanDownloadVettingDisclosure)
+                            </div>
+                            <div class="col-md-3">
+                                @Html.CheckBox("_Menu_CanDownloadVettingDisclosure", @Model._Menu_CanDownloadVettingDisclosure)
+                                @Html.Label("", @Model._Menu_CanDownloadVettingDisclosureStatus)
+                            </div>
+
+                        </div>
+                        <div style="margin-top: 20px"></div>
+                    </fieldset>
+
+                    <div>
+                        <input type="submit" class="btn btn-success" name="actionType" value="Update" />
+                        @Html.ActionLink("Back to List", "Details", new { companyid = @Session["companyid"], personid = @Session["personid"] }, new { @class = "btn btn-success" })
+                    </div>
+                }
+
+            </div>
+        </div>
+    </fieldset>
+    @*PIBHO:E:20170228 COMMENT TWO FILEDS - Funding/NTPF AND Business*@
+</div>

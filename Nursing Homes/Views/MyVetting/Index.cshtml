@@ -1,0 +1,326 @@
+﻿@*VS*@
+@model IEnumerable<Nursing_Homes.Models.Vetting>
+
+@{
+    ViewBag.Title = "Index";
+}
+<link href="@Url.Content("~/Content/Site.css")" rel="stylesheet" />
+
+
+<link href="@Url.Content("~/bootstrap/css/bootstrap.min.css")" rel="stylesheet" />
+<link href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css" rel="stylesheet" />
+
+
+<script src="@Url.Content("~/Scripts/jquery-3.2.1.min.js")" type="text/javascript"></script>
+<script src="@Url.Content("~/Scripts/jquery.validate.min.js")" type="text/javascript"></script>
+<script src="@Url.Content("~/Scripts/jquery.validate.unobtrusive.min.js")" type="text/javascript"></script>
+<script src="@Url.Content("~/Scripts/bootstrap.min.js")" type="text/javascript"></script>
+<script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js" type="text/javascript"></script>
+<script>
+    $(document).ready(function () {
+        var table = $('#tbl-contact').DataTable({
+            "scrollX": true,
+            "pagingType": "numbers",
+            "processing": true,
+            "serverSide": true,
+            "ajax": "server.php",
+            order: [[2, 'asc']],
+            columnDefs: [{
+                targets: "_all",
+                orderable: false
+            }]
+        });
+    });
+
+</script>
+<div class="datatable-container">
+    <h2>Column Search in DataTables using Server-side Processing</h2>
+
+
+    <h2>Index</h2>
+
+    <p>
+        @Html.ActionLink("Create New", "Create")
+    </p>
+    <table name="tbl-contact" id="tbl-contact" class="display" cellspacing="0" width="100%">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.GardaVettingID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CompanyID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CompanyName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ApplicationType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ForeName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MiddleName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Surname)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DateOfBirth)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Contact1Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Contact1ConfirmEmail)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Contact1No)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Contact2Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Contact2ConfirmEmail)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Contact2No)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.JobTitle)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CurrentAddress)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OfNoFixedAbode)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Line1)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Line2)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Line3)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Line4)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Line5)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PostCode)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.RefNo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AffiliateOrganisation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DeclarationofConsent1)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DeclarationofConsent2)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DateofConsent)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DateofConsentDesc)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NursingHomeId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AmountPaid)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MemberStatus)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DownloadVettingDisclosure)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MakePayment)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.gardPaymentDetails)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NHIRef)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsPostBack)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BulkPayment)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.hdnVettingIds)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CreatedDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OpnedDate)
+            </th>
+            <th></th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.GardaVettingID)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CompanyID)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CompanyName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.PersonID)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.PersonName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ApplicationType)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ForeName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MiddleName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Surname)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DateOfBirth)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Contact1Email)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Contact1ConfirmEmail)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Contact1No)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Contact2Email)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Contact2ConfirmEmail)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Contact2No)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.JobTitle)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CurrentAddress)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.OfNoFixedAbode)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Line1)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Line2)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Line3)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Line4)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Line5)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.PostCode)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.RefNo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.AffiliateOrganisation)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DeclarationofConsent1)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DeclarationofConsent2)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DateofConsent)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DateofConsentDesc)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.NursingHomeId)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Status)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.AmountPaid)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MemberStatus)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DownloadVettingDisclosure)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MakePayment)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.gardPaymentDetails)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.NHIRef)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IsPostBack)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.BulkPayment)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.hdnVettingIds)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CreatedDate)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.OpnedDate)
+                </td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { @class = "actionlink" },new { /* id=item.PrimaryKey */ }) |
+                    @Html.ActionLink("Details", "Details", new { @class = "actionlink" }, new { /* id=item.PrimaryKey */ }) |
+                    @Html.ActionLink("Delete", "Delete", new { @class = "actionlink" }, new { /* id=item.PrimaryKey */ })
+                </td>
+            </tr>
+        }
+
+    </table>
+</div>

@@ -1,0 +1,313 @@
+﻿@model Nursing_Homes.Models.Vetting
+
+@{
+    ViewBag.Title = "EditFor";
+}
+
+<link href='https://fonts.googleapis.com/css?family=Source Sans Pro' rel='stylesheet'>
+<h2>EditFor</h2>
+
+@using (Html.BeginForm()) {
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <fieldset>
+        <legend>Vetting</legend>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.GardaVettingID)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.GardaVettingID)
+            @Html.ValidationMessageFor(model => model.GardaVettingID)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.CompanyID)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.CompanyID)
+            @Html.ValidationMessageFor(model => model.CompanyID)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.CompanyName)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.CompanyName)
+            @Html.ValidationMessageFor(model => model.CompanyName)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.PersonID)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.PersonID)
+            @Html.ValidationMessageFor(model => model.PersonID)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.PersonName)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.PersonName)
+            @Html.ValidationMessageFor(model => model.PersonName)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.ApplicationType)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.ApplicationType)
+            @Html.ValidationMessageFor(model => model.ApplicationType)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.ForeName)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.ForeName)
+            @Html.ValidationMessageFor(model => model.ForeName)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.MiddleName)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.MiddleName)
+            @Html.ValidationMessageFor(model => model.MiddleName)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.Surname)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.Surname)
+            @Html.ValidationMessageFor(model => model.Surname)
+        </div>
+
+        @*<div class="editor-label">
+            @Html.LabelFor(model => model.DateOfBirth)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.DateOfBirth)
+            @Html.ValidationMessageFor(model => model.DateOfBirth)
+        </div>*@
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.Contact1Email)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.Contact1Email)
+            @Html.ValidationMessageFor(model => model.Contact1Email)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.Contact1ConfirmEmail)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.Contact1ConfirmEmail)
+            @Html.ValidationMessageFor(model => model.Contact1ConfirmEmail)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.Contact1No)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.Contact1No)
+            @Html.ValidationMessageFor(model => model.Contact1No)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.Contact2Email)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.Contact2Email)
+            @Html.ValidationMessageFor(model => model.Contact2Email)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.Contact2ConfirmEmail)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.Contact2ConfirmEmail)
+            @Html.ValidationMessageFor(model => model.Contact2ConfirmEmail)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.Contact2No)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.Contact2No)
+            @Html.ValidationMessageFor(model => model.Contact2No)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.JobTitle)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.JobTitle)
+            @Html.ValidationMessageFor(model => model.JobTitle)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.CurrentAddress)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.CurrentAddress)
+            @Html.ValidationMessageFor(model => model.CurrentAddress)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.OfNoFixedAbode)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.OfNoFixedAbode)
+            @Html.ValidationMessageFor(model => model.OfNoFixedAbode)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.Line1)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.Line1)
+            @Html.ValidationMessageFor(model => model.Line1)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.Line2)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.Line2)
+            @Html.ValidationMessageFor(model => model.Line2)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.Line3)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.Line3)
+            @Html.ValidationMessageFor(model => model.Line3)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.Line4)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.Line4)
+            @Html.ValidationMessageFor(model => model.Line4)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.Line5)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.Line5)
+            @Html.ValidationMessageFor(model => model.Line5)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.PostCode)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.PostCode)
+            @Html.ValidationMessageFor(model => model.PostCode)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.RefNo)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.RefNo)
+            @Html.ValidationMessageFor(model => model.RefNo)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.AffiliateOrganisation)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.AffiliateOrganisation)
+            @Html.ValidationMessageFor(model => model.AffiliateOrganisation)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.DeclarationofConsent1)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.DeclarationofConsent1)
+            @Html.ValidationMessageFor(model => model.DeclarationofConsent1)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.DeclarationofConsent2)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.DeclarationofConsent2)
+            @Html.ValidationMessageFor(model => model.DeclarationofConsent2)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.DateofConsent)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.DateofConsent)
+            @Html.ValidationMessageFor(model => model.DateofConsent)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.DateofConsentDesc)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.DateofConsentDesc)
+            @Html.ValidationMessageFor(model => model.DateofConsentDesc)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.Status)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.Status)
+            @Html.ValidationMessageFor(model => model.Status)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.AmountPaid)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.AmountPaid)
+            @Html.ValidationMessageFor(model => model.AmountPaid)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.MemberStatus)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.MemberStatus)
+            @Html.ValidationMessageFor(model => model.MemberStatus)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.DownloadVettingDisclosure)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.DownloadVettingDisclosure)
+            @Html.ValidationMessageFor(model => model.DownloadVettingDisclosure)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.MakePayment)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.MakePayment)
+            @Html.ValidationMessageFor(model => model.MakePayment)
+        </div>
+
+        <p>
+            <input type="submit" value="Save" />
+        </p>
+    </fieldset>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>

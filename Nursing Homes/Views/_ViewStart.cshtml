@@ -1,0 +1,23 @@
+﻿@{
+    var controller = HttpContext.Current.Request.RequestContext.RouteData.Values["Controller"].ToString();
+    var action = HttpContext.Current.Request.RequestContext.RouteData.Values["Action"].ToString();
+
+    string layout = "";
+    if (controller == "Home")
+    {
+        if (action == "Changepassword")
+        {
+            layout = "~/Views/Shared/_MainLayout.cshtml";    
+        }
+        else
+        {
+            layout = "~/Views/Shared/_LoginLayout.cshtml"; 
+        }
+    }
+    else
+    {
+        layout = "~/Views/Shared/_MainLayout.cshtml";
+    }
+
+    Layout = layout;
+}
