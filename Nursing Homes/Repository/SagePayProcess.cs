@@ -40,6 +40,8 @@ namespace Nursing_Homes.Repository
 
             try
             {
+                // Place this line at the start of your application (e.g., Global.asax or Main)
+                System.Net.ServicePointManager.SecurityProtocol = System.Net.SecurityProtocolType.Tls12;
                 //ToDo Payment Process
                 #region SagePay Transaction Request.
 
@@ -54,7 +56,7 @@ namespace Nursing_Homes.Repository
 
                 //PIBHO -14MAY2018 - CHANGE SAGE PAY TO LIVE URL
                 _request.Transaction = new PaymentRequest(); // You may want to populate the transaction
-
+                
                 _request.Transaction.Amount = Convert.ToDecimal(ListPrice);
                 _request.Transaction.CardHolderName = CardHolderName;
                 _request.Transaction.CardNumber = CardNumber;

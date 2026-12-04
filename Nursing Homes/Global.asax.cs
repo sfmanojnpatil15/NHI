@@ -193,7 +193,7 @@ namespace Nursing_Homes
         
         /* S: Created By RK */
         /*Stanard Query*/
-        public static DataTable GetDataTable(string sSQl)
+        public static DataTable GetDataTable(string sSQl, params SqlParameter[] parameters)
         {
            
             SqlConnection connection = new SqlConnection(sCon);
@@ -201,6 +201,7 @@ namespace Nursing_Homes
             try
             {
                 SqlDataAdapter da = new SqlDataAdapter(sSQl, connection);
+                if (parameters != null && parameters.Length > 0) da.SelectCommand.Parameters.AddRange(parameters);
                 datatable = new DataTable();
                 da.Fill(datatable);
 
@@ -223,7 +224,7 @@ namespace Nursing_Homes
         /// </summary>
         /// <param name="sSQl">Sql Query.</param>
         /// <returns></returns>
-        public static string GetColumnValue(string sSQl)
+        public static string GetColumnValue(string sSQl, params SqlParameter[] parameters)
         {
             string _columnValue = "";
             SqlConnection connection = new SqlConnection(sCon);
@@ -232,6 +233,7 @@ namespace Nursing_Homes
             try
             {
                 SqlDataAdapter da = new SqlDataAdapter(sSQl, connection);
+                if (parameters != null && parameters.Length > 0) da.SelectCommand.Parameters.AddRange(parameters);
                 dt = new DataTable();
                 da.Fill(dt);
 

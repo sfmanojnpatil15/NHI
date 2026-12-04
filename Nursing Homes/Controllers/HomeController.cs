@@ -54,12 +54,12 @@ namespace Nursing_Homes.Controllers
                         UpdateWebConfig();
                     }
 
-                    string strSQL = "select pers_password from person(Nolock) where pers_username = '" + objLogin.username + "'";
-                    string strPassword = MvcApplication.GetColumnValue(strSQL);
-                    string strUser = MvcApplication.GetColumnValue(strSQL);
+                    string strSQL = "select pers_password from person(Nolock) where pers_username = @username";
+                    string strPassword = MvcApplication.GetColumnValue(strSQL, new System.Data.SqlClient.SqlParameter("@username", objLogin.username));
+                    string strUser = strPassword;
 
-                    strSQL = "select pers_FirstName from person(Nolock) where pers_username = '" + objLogin.username + "'";
-                    string strFirstName = MvcApplication.GetColumnValue(strSQL);
+                    strSQL = "select pers_FirstName from person(Nolock) where pers_username = @username";
+                    string strFirstName = MvcApplication.GetColumnValue(strSQL, new System.Data.SqlClient.SqlParameter("@username", objLogin.username));
 
                     if (strUser != "")
                     {
@@ -315,7 +315,7 @@ namespace Nursing_Homes.Controllers
             try
             {
                 #region Get Person Details.
-                DataSet dsPerson = DataAccess.Search("Person", "pers_Username ='" + UserName + "'");
+                DataSet dsPerson = DataAccess.Search("Person", "pers_Username ='" + (UserName ?? "").Replace("'", "''") + "'");
                 if (dsPerson.Tables.Count > 0)
                 {
                     iPersonId = Convert.ToInt32(dsPerson.Tables[0].Rows[0]["PersonId"]);
@@ -385,8 +385,11 @@ namespace Nursing_Homes.Controllers
             bool IsValid = true;
             //DataSet ds = DataAccess.getDataWithFieldList("person", "pers_username='" + sUserName + "' and pers_password='" + sPassword + "'", "pers_personid", "");
 
-            string PersId = MvcApplication.GetColumnValue("Select pers_personid From Person(Nolock) Where pers_username='" + sUserName.Trim() + "' and pers_password='" + sPassword + "'");
-            string strPassword = MvcApplication.GetColumnValue("Select pers_password From Person(Nolock) Where pers_username='" + sUserName+"'");
+            string PersId = MvcApplication.GetColumnValue("Select pers_personid From Person(Nolock) Where pers_username=@username and pers_password=@password",
+                new System.Data.SqlClient.SqlParameter("@username", sUserName.Trim()),
+                new System.Data.SqlClient.SqlParameter("@password", sPassword));
+            string strPassword = MvcApplication.GetColumnValue("Select pers_password From Person(Nolock) Where pers_username=@username",
+                new System.Data.SqlClient.SqlParameter("@username", sUserName));
             string DecryptPwd = objEncodeDecodePass.DecryptData(strPassword);
 
             if (PersId != "")
@@ -719,9 +722,11 @@ namespace Nursing_Homes.Controllers
             string sQuery = "";
 
             sQuery = " Select pers_personId,Pers_CompanyId,pers_Menu_GroupdDetails,pers_Menu_MyNursingHome,pers_Menu_MyPeopleAdmin,pers_Menu_MyVetting,pers_Menu_MyPayments,pers_Menu_Events,pers_Menu_Recruitment,pers_Menu_MyQueries,pers_Menu_MyTraining,ISNULL(pers_isenabled,'N')pers_isenabled  ";
-            sQuery += " From Person(nolock) Where Pers_Deleted is null and  pers_username='" + sUserName + "' and pers_password='" + sPassword + "'";
+            sQuery += " From Person(nolock) Where Pers_Deleted is null and  pers_username=@username and pers_password=@password";
 
-            DataTable dtPerson = MvcApplication.GetDataTable(sQuery);
+            DataTable dtPerson = MvcApplication.GetDataTable(sQuery,
+                new System.Data.SqlClient.SqlParameter("@username", sUserName),
+                new System.Data.SqlClient.SqlParameter("@password", sPassword));
 
             if (dtPerson.Rows.Count > 0)
             {
